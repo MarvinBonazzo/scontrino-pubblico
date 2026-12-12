@@ -15,9 +15,11 @@ Progetto gemello: **[Scontrino dello Stipendio](https://marvinbonazzo.github.io/
 3. **Da dove arrivano i soldi.** Contributi, IRPEF, IVA, accise: anche chi non lavora ancora paga qualcosa a ogni acquisto.
 4. **Perché i conti non tornano.** 3,40 € al giorno presi in prestito e un debito di 50.343 € a testa.
 5. **Lo scontrino.** Un giorno qualunque del 2024, voce per voce, per un residente.
-6. **Com'è andata negli anni.** Dopo lo scontrino, un grafico di spesa ed entrate al giorno dal 2001 al 2025, i numeri confrontati con l'anno prima, cosa è successo quell'anno e una piccola linea per ogni voce di spesa.
+6. **Com'è andata dal 2001.** Sotto lo scontrino, il bottone **Guarda l'andamento dal 2001** apre un grafico di spesa ed entrate al giorno dal 2001 al 2025, i numeri confrontati con l'anno prima, cosa è successo quell'anno e una piccola linea per ogni voce di spesa.
 
-Con **Guarda gli altri anni** si sceglie un anno dal 2001 al 2024 e la storia intera si rifà con i numeri di quell'anno, scontrino compreso. Si può anche aprire un anno direttamente, per esempio [`#2012`](https://marvinbonazzo.github.io/scontrino-pubblico/#2012). Le storie usano gli euro di quell'anno; nei grafici il bottone **Euro del 2024** toglie l'effetto dell'inflazione, così gli anni si possono confrontare. Il 2025 è nel grafico solo con i totali, perché la spesa divisa per voce esce a inizio 2027.
+Grafico e confronti sono tutti in euro del 2024: ogni anno è trasformato con l'indice dei prezzi, così l'inflazione non falsa il confronto. Il calcolo è scritto sotto il grafico. Le storie invece usano gli euro di quell'anno, quelli scritti nei conti.
+
+In fondo, **Guarda tutti gli anni** fa scegliere un anno dal 2001 al 2024: la storia intera si rifà con i numeri di quell'anno, scontrino compreso. Si può anche aprire un anno direttamente, per esempio [`#2012`](https://marvinbonazzo.github.io/scontrino-pubblico/#2012). Il 2025 è nel grafico solo con i totali, perché la spesa divisa per voce esce a inizio 2027.
 
 In fondo, il bottone **Fonti, calcoli e numeri interi** mostra tutti i numeri in euro interi (non a testa e non al giorno), le formule usate e i link alle fonti.
 

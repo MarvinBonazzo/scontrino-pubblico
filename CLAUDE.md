@@ -16,7 +16,7 @@ La parola "Wrapped" non si usa: i due progetti si chiamano Scontrino dello Stato
 - Navigazione: tocco a destra = avanti, tocco nel 30% sinistro = indietro, frecce da tastiera. Le barre in alto si generano da sole contando le slide.
 - Le storie sono uguali per tutti gli anni: i numeri non sono scritti nell'HTML ma messi da `render(anno)`. Nel testo `<span data-f="chiave">` riceve una cifra o una frase dall'oggetto `F`, `<span data-k="chiave" data-d="2">` un numero gigante animato, e le barre `<div class="cmp" id="cmp-…">` si costruiscono con `barre()`.
 - Dati di ogni anno nel blocco `DATI` (tra `DATI-INIZIO` e `DATI-FINE`), generato da `scripts/dati_anni.py`: residenti, 13 voci di spesa `v` (stesso ordine di `VOCI`), 11 entrate `ent` (stesso ordine di `ENTRATE`), debito, sottovoci di sanità `san` e sussidi `sus`, ricerca di base `ric`, università `uni`, indice dei prezzi `ipca`. `SOLO_TOTALI` ha il 2025, solo spesa ed entrate totali.
-- Dopo lo scontrino: `#tendenza` (grafico 2001-2025, confronto con l'anno prima, inflazione, "cosa è successo", anno prima/dopo) e `#fine` (una linea per voce e i bottoni finali). Il bottone "Guarda gli altri anni" apre `#pick`. Un link con `#2012` apre quell'anno.
+- Dopo lo scontrino, con il bottone "Guarda l'andamento dal 2001": `#tendenza` (grafico 2001-2025, confronto con l'anno prima, "cosa è successo", spiegazione dell'inflazione con il calcolo) e `#fine` (una linea per voce e il bottone "Guarda tutti gli anni", che apre `#pick`). Un link con `#2012` apre quell'anno.
 - "Cosa è successo" è nell'oggetto `NOTE`, una o due frasi di fatti per anno; gli anni senza nota ricevono una frase fatta con i numeri.
 
 ## Dati (non inventare numeri)
@@ -27,12 +27,12 @@ La parola "Wrapped" non si usa: i due progetti si chiamano Scontrino dello Stato
 
 Tutte le cifre delle storie si calcolano da `DATI` con questa formula, anche le frasi ("quasi 1 euro su 3", "quasi 10 volte le università", l'IVA sulla felpa con l'aliquota di quell'anno). "Il resto" delle entrate si fa per differenza, così la somma torna con il totale (nel 2024: 2,98).
 - Altri anni: dal 2001 al 2023 e il 2025 dall'ultima edizione Eurostat, debito da Eurostat `gov_10dd_edpt1`, residenti Eurostat `demo_pjan` (dati ISTAT) più ISTAT per l'ultimo anno, prezzi Eurostat `prc_hicp_aind`. Per rifarli: `python3 scripts/dati_anni.py` (il 2024 resta fisso nello script, `FISSI_2024`).
-- Le storie usano gli euro di ogni anno; il bottone "Euro del 2024" nei grafici moltiplica per `ipca 2024 / ipca dell'anno`.
+- Le storie usano gli euro di ogni anno; grafico, riquadri e linee delle voci sono sempre in euro del 2024: euro dell'anno × `ipca 2024 / ipca dell'anno`. Non c'è un bottone per cambiare.
 
 **Stessi numeri dello Scontrino dello Stipendio**: le 13 voci del 2024 (nomi in `VOCI`, milioni in `FISSI_2024`), le entrate totali, IVA, accise e residenti devono restare uguali a quelli di `scontrino-stipendio/index.html`. Se cambi un dato, cambialo in tutti e due.
 
 ## Fine della storia
-Ultima schermata (`#fine`): "Ricomincia", poi "Guarda gli altri anni", il link "Scontrino dello Stipendio" e il bottone "Fonti, calcoli e numeri interi". Il bottone apre il pannello `#info` dell'anno scelto: spesa ed entrate in euro interi, deficit, debito, residenti, le formule, euro di allora ed euro del 2024, perché il 2025 ha solo i totali, e i link alle fonti. Se cambi un dato, il pannello si aggiorna da solo tranne i testi delle fonti.
+Sotto lo scontrino: "Ricomincia", poi "Guarda l'andamento dal 2001", il link "Scontrino dello Stipendio" e il bottone "Fonti, calcoli e numeri interi". Toccare lo scontrino non va avanti: si va all'andamento con il bottone. In fondo all'andamento (`#fine`) c'è "Guarda tutti gli anni". Il bottone apre il pannello `#info` dell'anno scelto: spesa ed entrate in euro interi, deficit, debito, residenti, le formule, euro di allora ed euro del 2024, perché il 2025 ha solo i totali, e i link alle fonti. Se cambi un dato, il pannello si aggiorna da solo tranne i testi delle fonti.
 
 ## Parole spiegate (glossario)
 Ogni parola tecnica si scrive `<u data-w="chiave">parola</u>` e toccandola si apre un cartoncino in basso. Le spiegazioni sono nell'oggetto `GLOSS`, una o due frasi senza altre parole difficili. Se aggiungi una parola tecnica nuova, aggiungi anche la sua voce.

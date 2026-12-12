@@ -82,7 +82,6 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .ends{display:grid;gap:10px;width:100%;margin-top:14px}
 .ends .link{margin:0;width:100%;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:700 16px Archivo,sans-serif;min-height:48px;padding:10px 22px;line-height:1.25;border-radius:99px;border:0;background:#fff;color:#111;cursor:pointer}
 .ends .link.src{background:transparent;color:#fff;border:2px solid #fff}
-.l .ends .link.src{color:#111;border-color:#111}
 .ends .link:focus-visible{outline:3px solid #ffd60a;outline-offset:3px}
 /* Pannello fonti e calcoli: copre il telefono e scorre */
 .info{position:absolute;inset:0;z-index:20;background:#fbfaf6;color:#111;overflow-y:auto;padding:0 20px 32px;font-size:15px;line-height:1.45}
@@ -103,12 +102,9 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 /* Altri anni: schermate che scorrono, scelta dell'anno, grafico della tendenza */
 .sc{justify-content:flex-start;overflow-y:auto;padding-top:56px}
 .sc>*,.k>*{flex-shrink:0}
-.next{font-size:14px;font-weight:700;opacity:.7;text-align:center;align-self:center;padding-bottom:8px}
-.seg{display:flex;background:#1112;border-radius:99px;padding:3px;gap:3px;align-self:flex-start}
-.b .seg{background:#fff3}
-.seg button{margin:0;min-height:34px;padding:0 12px;font-size:13px;background:transparent;color:inherit;align-self:auto}
-.seg button[aria-pressed=true]{background:#111;color:#fff}
-.b .seg button[aria-pressed=true]{background:#fff;color:#111}
+.infl{background:#fff2;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+.infl p{max-width:none;margin:0 0 6px}
+.infl .f{font:400 12.5px/1.5 "Space Mono",monospace;background:#0003;border-radius:8px;padding:7px 9px;margin:6px 0 0}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700}
 .lg span::before{content:"";display:inline-block;width:12px;height:4px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:middle}
 .lg .o25::before{width:9px;height:9px;border-radius:50%;background:none;border:2px solid currentColor}
@@ -120,8 +116,6 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .tiles i{font-style:normal;font-size:12px;font-weight:700}
 .why{background:#fff;color:#111;border:2.5px solid #111;border-radius:14px;padding:9px 12px;font-size:14px;box-shadow:3px 3px 0 #111;max-width:none}
 .why b{font-weight:900}
-.yrs{display:flex;gap:8px;width:100%}
-.yrs button{flex:1;margin:0;min-height:42px;font-size:15px;background:#fff;color:#111}
 .mini{display:grid;gap:4px;width:100%}
 .mini div{display:grid;grid-template-columns:minmax(0,1fr) 92px 62px;align-items:center;gap:8px;font-size:13px;font-weight:700;line-height:1.2}
 .mini svg{width:92px;height:26px}
@@ -268,32 +262,32 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
   <section class="slide k" id="scontrino">
     <span class="chip">Il tuo scontrino</span>
     <div class="receipt" id="rc"></div>
-    <p class="next">Tocca per vedere com'è andata negli anni →</p>
+    <button id="again" type="button">Ricomincia</button>
+    <div class="ends">
+      <button class="link" id="trend-open" type="button">📈 Guarda l'andamento dal 2001</button>
+      <a class="link" href="https://marvinbonazzo.github.io/scontrino-stipendio/">Scontrino dello Stipendio</a>
+      <button class="link src" id="info-open" type="button">Fonti, calcoli e numeri interi</button>
+    </div>
   </section>
 
   <section class="slide b sc" id="tendenza">
     <span class="chip">Com'è andata dal 2001</span>
     <h2>Il <span data-f="anno"></span> e gli altri anni</h2>
-    <div class="seg" role="group" aria-label="Come mostrare gli euro"><button type="button" data-m="allora" aria-pressed="true">Euro di allora</button><button type="button" data-m="2024" aria-pressed="false">Euro del 2024</button></div>
+    <p class="note">Euro al giorno per ogni residente, tutti in euro del 2024: così gli anni si possono confrontare.</p>
     <div class="lg"><span style="--c:#fff">Spesa al giorno</span><span style="--c:#ffd60a">Entrate al giorno</span><span style="--c:#ff5c9a">Mancano</span><span class="o25">2025, solo totali: <u data-w="anno2025">perché?</u></span></div>
     <svg class="chart" id="chart" viewBox="0 0 330 180" role="img"></svg>
-    <p class="tip" id="infl"></p>
     <div class="tiles" id="tiles"></div>
     <div class="why" id="why"></div>
-    <div class="yrs" id="yrs"></div>
+    <div class="infl" id="infl"></div>
   </section>
 
   <section class="slide l sc" id="fine">
     <span class="chip">Le voci anno per anno</span>
     <h2>Come sono cambiate le spese</h2>
-    <div class="seg" role="group" aria-label="Come mostrare gli euro"><button type="button" data-m="allora" aria-pressed="true">Euro di allora</button><button type="button" data-m="2024" aria-pressed="false">Euro del 2024</button></div>
     <p class="note" id="mini-nota"></p>
     <div class="mini" id="mini"></div>
-    <button id="again" type="button">Ricomincia</button>
     <div class="ends">
-      <button class="link" id="pick-open" type="button">📅 Guarda gli altri anni</button>
-      <a class="link" href="https://marvinbonazzo.github.io/scontrino-stipendio/">Scontrino dello Stipendio</a>
-      <button class="link src" id="info-open" type="button">Fonti, calcoli e numeri interi</button>
+      <button class="link" id="pick-open" type="button">📅 Guarda tutti gli anni</button>
     </div>
   </section>
 
@@ -397,11 +391,12 @@ const r2 = n => Math.round(n*100)/100;
 const cap = s => s.replace(/^(<[^>]+>)?(\S)/, (m,t,c)=>(t||"")+c.toUpperCase());
 const sum = a => a.reduce((x,y)=>x+y,0);
 
-let Y = BASE, D = DATI[BASE], prezzi = "allora";
+let Y = BASE, D = DATI[BASE];
 const day = (t, pop=D.pop) => t*M/pop/365;
 const tot = d => sum(d.v);
-/* Euro del 2024: gli euro di un anno moltiplicati per l'indice dei prezzi del 2024 diviso quello di quell'anno */
-const k24 = ipca => prezzi==="2024" ? DATI[BASE].ipca/ipca : 1;
+/* Euro del 2024: gli euro di un anno moltiplicati per l'indice dei prezzi del 2024 diviso quello di quell'anno.
+   Le storie restano in euro di quell'anno; grafico, riquadri e linee delle voci sono sempre in euro del 2024 */
+const k24 = ipca => DATI[BASE].ipca/ipca;
 
 /* Frazioni in parole, per ragazzi: "quasi 1 euro su 3", "un quarto"… */
 function frazione(p, scelte){
@@ -494,7 +489,6 @@ function render(y){
     <div class="src">Numeri veri: spesa e entrate pubbliche ${y} (<u data-w="eurostat">Eurostat</u>, <u data-w="cofog">COFOG</u>), debito pubblico a fine ${y} (${debFonte}), ${eur(D.pop/1e6,1)} milioni di residenti (<u data-w="istat">ISTAT</u>, 1° gennaio ${y+1}). Non è quanto paghi tu: è la spesa totale divisa per tutti.</div>`;
 
   $("why").innerHTML = `<b>Cosa è successo nel ${y}:</b> ` + (NOTE[y] || notaDaiNumeri(y));
-  $("yrs").innerHTML = (DATI[y-1] ? `<button type="button" data-y="${y-1}">← ${y-1}</button>` : "") + (DATI[y+1] ? `<button type="button" data-y="${y+1}">${y+1} →</button>` : "");
   tendenza(); voci(); infoPanel();
   $("years").innerHTML = ANNI.map(a=>`<button type="button" data-y="${a}" aria-current="${a===y}"><b>${a}</b><span>${eur(r2(day(tot(DATI[a]),DATI[a].pop)))} €</span></button>`).join("") +
     `<button type="button" class="off" data-w="anno2025"><b>${SOLO_TOTALI.anno}</b><span>perché manca?</span></button>`;
@@ -536,7 +530,7 @@ function tendenza(){
   g += `<circle cx="${x(n)}" cy="${yv(S[n].spesa)}" r="4.5" fill="#4361ff" stroke="#fff" stroke-width="2"/><circle cx="${x(n)}" cy="${yv(S[n].entrate)}" r="4.5" fill="#4361ff" stroke="#ffd60a" stroke-width="2"/>`;
   g += `<line x1="${x(s)}" x2="${x(s)}" y1="${T}" y2="${H-B}" stroke="#fff" stroke-dasharray="3 3"/><circle cx="${x(s)}" cy="${yv(S[s].spesa)}" r="5.5" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="${x(s)}" cy="${yv(S[s].entrate)}" r="5.5" fill="#ffd60a" stroke="#111" stroke-width="2"/>`;
   $("chart").innerHTML = g;
-  $("chart").setAttribute("aria-label", `Spesa ed entrate al giorno per residente dal 2001 al 2025, in ${prezzi==="2024"?"euro del 2024":"euro di ogni anno"}. Nel ${Y}: spesa ${eur(S[s].spesa)} €, entrate ${eur(S[s].entrate)} €.`);
+  $("chart").setAttribute("aria-label", `Spesa ed entrate al giorno per residente dal 2001 al 2025, in euro del 2024. Nel ${Y}: spesa ${eur(S[s].spesa)} €, entrate ${eur(S[s].entrate)} €.`);
 
   const ora = S[s], prima = s > 0 ? S[s-1] : null;
   const delta = (a,b,d=2) => { const x = r2(a) - r2(b); const z = d ? Math.round(x*100)/100 : Math.round(a) - Math.round(b); return z > 0 ? `▲ +${eur(z,d)}` : z < 0 ? `▼ −${eur(-z,d)}` : "= uguale"; };
@@ -545,15 +539,18 @@ function tendenza(){
   const manca = o => r2(o.spesa) - r2(o.entrate);
   $("tiles").innerHTML = scheda("Spesa al giorno", ora.spesa, prima && prima.spesa) + scheda("Entrate al giorno", ora.entrate, prima && prima.entrate) +
     scheda("Mancano al giorno", manca(ora), prima && manca(prima)) + scheda("Debito a testa", ora.debito, prima && prima.debito, 0);
-  const d = DATI[Y];
-  $("infl").innerHTML = Y < BASE
-    ? `💡 Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono: ${eur(r2(day(tot(d))))} € del ${Y} valgono come ${eur(day(tot(d))*DATI[BASE].ipca/d.ipca)} € del 2024.`
-    : `💡 Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono: per confrontare anni lontani, prova «Euro del 2024».`;
+  /* Spiegazione dell'inflazione con il calcolo: per un anno passato l'esempio è quell'anno, per il 2024 è il 2001 */
+  const A = Y < BASE ? Y : ANNI[0], d = DATI[A], i24 = DATI[BASE].ipca, gA = r2(day(tot(d),d.pop));
+  $("infl").innerHTML = `
+    <p>💡 <b>Perché in euro del 2024?</b> Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono: con 10 € nel ${A} compravi quello che nel 2024 costava ${eur(10*i24/d.ipca)} €. Per confrontare anni diversi, qui ogni cifra è trasformata in euro del 2024.${Y < BASE ? ` Nella storia del ${Y} invece i numeri sono in euro di quell'anno, quelli scritti nei conti.` : ""}</p>
+    <p>Il calcolo usa l'<u data-w="ipca">indice dei prezzi</u>: ${eur(d.ipca,1)} nel ${A}, ${eur(i24,1)} nel 2024.</p>
+    <div class="f">euro del 2024 = euro del ${A} × ${eur(i24,1)} ÷ ${eur(d.ipca,1)}<br>spesa al giorno: ${eur(gA)} € × ${eur(i24,1)} ÷ ${eur(d.ipca,1)} = <b>${eur(gA*i24/d.ipca)} €</b></div>
+    <p style="margin:6px 0 0">Anche il ${SOLO_TOTALI.anno} è trasformato: lì i prezzi erano già più alti, quindi le sue cifre diventano un po' più piccole.</p>`;
 }
 /* Una riga per voce: piccola linea dal 2001 al 2024, il pallino è l'anno scelto */
 function voci(){
   const s = ANNI.indexOf(Y);
-  $("mini-nota").textContent = `Euro al giorno a testa${prezzi==="2024" ? ", in euro del 2024" : ""}. Le linee vanno dal 2001 al 2024, il pallino è il ${Y}.`;
+  $("mini-nota").textContent = `Euro al giorno a testa, in euro del 2024 come nel grafico. Le linee vanno dal 2001 al 2024, il pallino è il ${Y}.`;
   $("mini").innerHTML = VOCI.map((x,j)=>{
     const vs = ANNI.map(a=>day(DATI[a].v[j],DATI[a].pop)*k24(DATI[a].ipca)), mx = Math.max(...vs)*1.08;
     const w = 92, h = 26, px = i => 3 + i*(w-6)/(vs.length-1), py = val => h-3 - (h-6)*val/mx;
@@ -596,7 +593,7 @@ function infoPanel(){
     <p>Le 100 monetine sono la parte di ogni voce sul totale della spesa, arrotondata. Nello scontrino ogni riga è arrotondata al centesimo e alcuni centesimi sono sistemati perché la somma torni con il totale.</p>
 
     <h4>Euro di allora ed euro del 2024</h4>
-    <p>Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono, quindi un euro del 2001 comprava più cose di un euro del 2024. Le storie usano gli euro di ogni anno, quelli scritti nei conti. Nei grafici il bottone «Euro del 2024» li trasforma in euro del 2024, così gli anni si possono confrontare.</p>
+    <p>Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono, quindi un euro del 2001 comprava più cose di un euro del 2024. Le storie usano gli euro di ogni anno, quelli scritti nei conti. Il grafico dal 2001, i riquadri e le linee delle voci li trasformano tutti in euro del 2024, così gli anni si possono confrontare.</p>
     <div class="f">Euro del 2024 = euro del ${y} × ${eur(DATI[BASE].ipca,1)} ÷ ${eur(d.ipca,1)}${y===BASE ? "" : `<br>Esempio: ${eur(day(T))} € al giorno nel ${y} = <b>${eur(day(T)*DATI[BASE].ipca/d.ipca)} €</b> del 2024`}</div>
     <small>Fonte: Eurostat, indice dei prezzi al consumo armonizzato (IPCA, media dell'anno, 2015 = 100), tabella prc_hicp_aind.</small>
 
@@ -645,13 +642,13 @@ function go(i){
   rc.classList.remove("on-in"); if (S[i].id==="scontrino"){ void rc.offsetWidth; rc.classList.add("on-in"); }
   S[i].scrollTop = 0;
 }
-/* Cambia anno: rifà tutta la storia e riparte dalla schermata scelta (la prima, o la stessa se si scorre tra gli anni) */
-function scegli(y, slide=0){
+/* Cambia anno: rifà tutta la storia e riparte dalla prima schermata */
+function scegli(y){
   if (!DATI[y]) return;
   render(y);
   try { history.replaceState(null, "", y===BASE ? location.pathname + location.search : `#${y}`); } catch { /* in alcune anteprime l'indirizzo non si può cambiare: la storia funziona lo stesso */ }
   $("pick").hidden = true;
-  cur = -1; go(slide);
+  cur = -1; go(0);
 }
 
 /* Parole spiegate: stesso glossario dello Scontrino dello Stipendio, una o due frasi per un ragazzo delle medie.
@@ -677,7 +674,8 @@ const GLOSS = {
   eurostat: ["Eurostat", "L'ufficio statistico dell'Unione europea. Raccoglie i conti di tutti i Paesi con le stesse regole, così si possono confrontare."],
   cofog: ["COFOG", "Il modo, uguale in tutta Europa, di dividere la spesa pubblica in grandi capitoli: sanità, scuola, difesa, pensioni e così via."],
   istat: ["ISTAT", "L'Istituto nazionale di statistica: conta gli abitanti e prepara i conti pubblici dell'Italia."],
-  inflazione: ["Inflazione", "Quando i prezzi salgono, con gli stessi soldi compri meno cose. Una spesa che nel 2001 costava 10 €, nel 2024 costava circa 16 €. Con «Euro del 2024» i numeri degli anni passati sono trasformati in euro del 2024, così si possono confrontare."],
+  inflazione: ["Inflazione", "Quando i prezzi salgono, con gli stessi soldi compri meno cose. Una spesa che nel 2001 costava 10 €, nel 2024 costava circa 16 €. Nel grafico dal 2001 i numeri di tutti gli anni sono trasformati in euro del 2024, così si possono confrontare."],
+  ipca: ["Indice dei prezzi", "Un numero che misura quanto costano in media le cose che compriamo: cibo, vestiti, affitto, benzina, bollette. Se passa da 100 a 110, i prezzi sono saliti del 10%. Lo calcolano ISTAT ed Eurostat."],
   anno2025: ["Perché il 2025 non ha la sua storia", "Eurostat ha già pubblicato quanto si è speso e incassato in tutto nel 2025, ma la spesa divisa per voce (pensioni, sanità, scuola…) esce a inizio 2027, dopo aver controllato i conti di migliaia di enti. Senza quella non si può fare lo scontrino, e qui non si inventano numeri: per ora il 2025 è solo nel grafico."],
   lira: ["Lira", "La moneta dell'Italia prima dell'euro. Un euro valeva 1.936,27 lire."],
   rdc: ["Reddito di cittadinanza", "Un aiuto di ogni mese per le famiglie povere, dal 2019 al 2023. Dal 2024 al suo posto c'è l'assegno di inclusione."],
@@ -705,15 +703,15 @@ $("ph").addEventListener("click",e=>{
 }, true);
 $("ph").addEventListener("click",e=>{
   const yb = e.target.closest("[data-y]");
-  if (yb){ scegli(+yb.dataset.y, yb.closest("#yrs") ? S.indexOf($("tendenza")) : 0); return; }
-  const m = e.target.closest("[data-m]");
-  if (m){ prezzi = m.dataset.m; document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.m===prezzi)); tendenza(); voci(); glossario(); return; }
+  if (yb){ scegli(+yb.dataset.y); return; }
   if (e.target.closest("button,a,.info")) return;
-  if (cur===S.length-1 && !e.target.closest(".bars")) return;
+  /* Sullo scontrino e sull'ultima schermata si scorre e si usano i bottoni: toccare non va avanti */
+  if ((cur===S.length-1 || S[cur].id==="scontrino") && !e.target.closest(".bars")) return;
   const r = e.currentTarget.getBoundingClientRect();
   go(e.clientX - r.left < r.width*.3 ? cur-1 : cur+1);
 });
 $("again").addEventListener("click",()=>go(0));
+$("trend-open").addEventListener("click",()=>go(S.indexOf($("tendenza"))));
 const info = $("info"), pick = $("pick");
 $("info-open").addEventListener("click",()=>{ info.hidden = false; info.scrollTop = 0; $("info-x").focus({preventScroll:true}); });
 $("info-x").addEventListener("click",()=>{ info.hidden = true; $("info-open").focus({preventScroll:true}); });
