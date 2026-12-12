@@ -73,15 +73,16 @@ u{text-decoration:underline dotted 2px;text-underline-offset:3px}
 u[data-w]{cursor:pointer;border-radius:4px}
 u[data-w]:hover{background:#fff4}
 u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.sheet{position:absolute;z-index:10;left:12px;right:12px;bottom:12px;background:#fff;color:#111;border:3px solid #111;border-radius:20px;box-shadow:4px 4px 0 #111;padding:18px 18px 16px;display:grid;gap:8px;animation:up .2s both}
+.sheet{position:absolute;z-index:30;left:12px;right:12px;bottom:12px;background:#fff;color:#111;border:3px solid #111;border-radius:20px;box-shadow:4px 4px 0 #111;padding:18px 18px 16px;display:grid;gap:8px;animation:up .2s both}
 .sheet[hidden]{display:none}
 .sheet h3{font-weight:900;font-size:22px;line-height:1.1}
 .sheet p{max-width:none;font-size:16px}
 .sheet button{justify-self:start;margin:0;font-size:15px;min-height:44px;padding:0 18px;background:#111;color:#fff}
-/* Bottoni finali: le due pagine complete e il pannello con fonti, calcoli e numeri interi */
+/* Bottoni finali: gli altri anni, le due pagine complete e il pannello con fonti, calcoli e numeri interi */
 .ends{display:grid;gap:10px;width:100%;margin-top:14px}
 .ends .link{margin:0;width:100%;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:700 16px Archivo,sans-serif;min-height:48px;padding:10px 22px;line-height:1.25;border-radius:99px;border:0;background:#fff;color:#111;cursor:pointer}
 .ends .link.src{background:transparent;color:#fff;border:2px solid #fff}
+.l .ends .link.src{color:#111;border-color:#111}
 .ends .link:focus-visible{outline:3px solid #ffd60a;outline-offset:3px}
 /* Pannello fonti e calcoli: copre il telefono e scorre */
 .info{position:absolute;inset:0;z-index:20;background:#fbfaf6;color:#111;overflow-y:auto;padding:0 20px 32px;font-size:15px;line-height:1.45}
@@ -99,6 +100,41 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .info ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px}
 .info a{color:#3048d6}
 .info .x{margin:0;flex:none;width:40px;min-height:40px;padding:0;border:0;border-radius:99px;background:#111;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+/* Altri anni: schermate che scorrono, scelta dell'anno, grafico della tendenza */
+.sc{justify-content:flex-start;overflow-y:auto;padding-top:56px}
+.sc>*,.k>*{flex-shrink:0}
+.next{font-size:14px;font-weight:700;opacity:.7;text-align:center;align-self:center;padding-bottom:8px}
+.seg{display:flex;background:#1112;border-radius:99px;padding:3px;gap:3px;align-self:flex-start}
+.b .seg{background:#fff3}
+.seg button{margin:0;min-height:34px;padding:0 12px;font-size:13px;background:transparent;color:inherit;align-self:auto}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+.b .seg button[aria-pressed=true]{background:#fff;color:#111}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700}
+.lg span::before{content:"";display:inline-block;width:12px;height:4px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:middle}
+.lg .o25::before{width:9px;height:9px;border-radius:50%;background:none;border:2px solid currentColor}
+.chart{width:100%;height:auto;display:block}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.tiles div{background:#fff2;border-radius:12px;padding:8px 10px;line-height:1.2}
+.tiles span{font-size:12px;font-weight:700;opacity:.85;display:block}
+.tiles b{font-weight:900;font-size:20px;display:block;margin:2px 0;white-space:nowrap}
+.tiles i{font-style:normal;font-size:12px;font-weight:700}
+.why{background:#fff;color:#111;border:2.5px solid #111;border-radius:14px;padding:9px 12px;font-size:14px;box-shadow:3px 3px 0 #111;max-width:none}
+.why b{font-weight:900}
+.yrs{display:flex;gap:8px;width:100%}
+.yrs button{flex:1;margin:0;min-height:42px;font-size:15px;background:#fff;color:#111}
+.mini{display:grid;gap:4px;width:100%}
+.mini div{display:grid;grid-template-columns:minmax(0,1fr) 92px 62px;align-items:center;gap:8px;font-size:13px;font-weight:700;line-height:1.2}
+.mini svg{width:92px;height:26px}
+.mini em{font:400 12px "Space Mono",monospace;font-style:normal;text-align:right;white-space:nowrap}
+.pick{background:#ffd60a}
+.pick .info-top{background:#ffd60a}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.years button{margin:0;min-height:0;padding:6px 2px 5px;border-radius:12px;background:#fff;border:2.5px solid #111;color:#111;line-height:1.15;display:grid;gap:1px;align-self:stretch}
+.years button b{font-weight:900;font-size:17px}
+.years button span{font:400 11px "Space Mono",monospace}
+.years button[aria-current=true]{background:#111;color:#fff}
+.years button.off{background:transparent;border-style:dashed}
+.years button:focus-visible{outline:3px solid #4361ff}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.slide,.waffle span,.bars b,.cmp div i b{transition:none}.receipt .on-in{animation:none}}
@@ -109,7 +145,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
   <div class="bars" id="bars"></div>
 
   <section class="slide y">
-    <span class="chip">Italia · 2024</span>
+    <span class="chip">Italia · <span data-f="anno"></span></span>
     <h1>Scontrino dello Stato</h1>
     <p>Un anno di soldi pubblici, raccontato in un minuto: quanto ha speso lo Stato per te, da dove arrivano i soldi e perché non bastano.</p>
     <p class="tip">👆 Le parole <u>sottolineate</u> si possono toccare: ti spiegano cosa vogliono dire.</p>
@@ -118,29 +154,29 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 
   <section class="slide p">
     <h2>Ogni giorno lo Stato ha speso per te</h2>
-    <div class="big"><span data-n="51.56" data-d="2">0</span><small> €</small></div>
+    <div class="big"><span data-k="spesaG" data-d="2">0</span><small> €</small></div>
     <p>Sì, anche se non lavori. Anche per un neonato. È tutta la <u data-w="spesa">spesa pubblica</u> divisa per ogni persona che vive in Italia, i <u data-w="residenti">residenti</u>.</p>
   </section>
 
   <section class="slide b">
     <h2>In un anno fanno</h2>
-    <div class="big" style="font-size:clamp(64px,21vw,104px)"><span data-n="18820">0</span><small> €</small></div>
-    <p>Circa 1.570 € al mese a testa. Più della metà (55%) va a pensioni, sanità e sussidi: soldi che servono quando una persona non può lavorare perché è anziana, malata o ha perso il lavoro.</p>
+    <div class="big" style="font-size:clamp(64px,21vw,104px)"><span data-k="spesaA">0</span><small> €</small></div>
+    <p>Circa <span data-f="mese"></span> € al mese a testa. <span data-f="meta"></span> (<span data-f="p3"></span>%) va a pensioni, sanità e sussidi: soldi che servono quando una persona non può lavorare perché è anziana, malata o ha perso il lavoro.</p>
   </section>
 
   <section class="slide o">
     <span class="chip">Al primo posto</span>
     <span class="sticker">🧓</span>
     <h2>Le pensioni</h2>
-    <div class="big"><span data-n="16.72" data-d="2">0</span><small> €</small></div>
-    <p>al giorno, per ognuno di noi. Quasi 1 euro su 3 va alle pensioni.</p>
+    <div class="big"><span data-k="pensG" data-d="2">0</span><small> €</small></div>
+    <p>al giorno, per ognuno di noi. <span data-f="pensQuota"></span> alle pensioni.</p>
   </section>
 
   <section class="slide y">
     <span class="chip">Da sapere</span>
     <h2>I tuoi contributi non finiscono in un salvadanaio</h2>
     <p>I <u data-w="contributi">contributi</u> che paga chi lavora oggi servono a pagare le pensioni di oggi. Quando andrai in pensione tu, la pagheranno i lavoratori di quel momento.</p>
-    <div class="cmp"><div><span>Pensioni pagate</span><em>16,72 €</em><i><b style="--w:100.0%"></b></i></div><div><span>Contributi incassati</span><em>12,93 €</em><i><b style="--w:77.3%"></b></i></div></div>
+    <div class="cmp" id="cmp-contr"></div>
     <p class="note">Euro al giorno, a testa. I contributi non bastano: il resto arriva dalle altre tasse. Per questo conta quante persone lavorano.</p>
   </section>
 
@@ -148,28 +184,28 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <span class="chip">Al secondo posto</span>
     <span class="sticker">🏥</span>
     <h2>La sanità</h2>
-    <div class="big"><span data-n="6.79" data-d="2">0</span><small> €</small></div>
+    <div class="big"><span data-k="sanG" data-d="2">0</span><small> €</small></div>
     <p>al giorno. Pronto soccorso, medico di base, farmaci, vaccini.</p>
   </section>
 
   <section class="slide p">
     <span class="chip">Dentro la sanità</span>
     <h2>Come si dividono i soldi della sanità</h2>
-    <div class="cmp"><div><span>Ospedali</span><em>2,80 €</em><i><b style="--w:100.0%"></b></i></div><div><span>Medici di base e visite</span><em>2,50 €</em><i><b style="--w:89.3%"></b></i></div><div><span>Farmaci</span><em>0,95 €</em><i><b style="--w:33.9%"></b></i></div><div><span>Prevenzione</span><em>0,31 €</em><i><b style="--w:11.1%"></b></i></div></div>
-    <p>Vaccini, screening e controlli ricevono 31 centesimi al giorno: meno di 5 € ogni 100 spesi in sanità.</p>
+    <div class="cmp" id="cmp-san"></div>
+    <p>Vaccini, screening e controlli ricevono <span data-f="prev"></span> al giorno: <span data-f="prevQuota"></span> ogni 100 spesi in sanità.</p>
   </section>
 
   <section class="slide b">
     <span class="sticker">🤝</span>
     <h2>Sussidi e assistenza: a chi vanno</h2>
-    <div class="cmp"><div><span>Invalidità e malattia</span><em>1,76 €</em><i><b style="--w:100.0%"></b></i></div><div><span>Famiglie con figli</span><em>1,50 €</em><i><b style="--w:85.2%"></b></i></div><div><span>Chi perde il lavoro</span><em>0,94 €</em><i><b style="--w:53.4%"></b></i></div><div><span>Chi è in povertà</span><em>0,70 €</em><i><b style="--w:39.8%"></b></i></div></div>
-    <p class="note">Euro al giorno, a testa. L'<u data-w="assegno">assegno unico</u> per i figli e la <u data-w="naspi">NASpI</u> per chi perde il lavoro sono qui.</p>
+    <div class="cmp" id="cmp-sus"></div>
+    <p class="note">Euro al giorno, a testa. <span data-f="susNota"></span></p>
   </section>
 
   <section class="slide y">
     <span class="sticker">🎒</span>
     <h2>La scuola. Anche la tua.</h2>
-    <div class="big"><span data-n="4.15" data-d="2">0</span><small> €</small></div>
+    <div class="big"><span data-k="scuolaG" data-d="2">0</span><small> €</small></div>
     <p>al giorno. Dall'asilo all'università, con prof, aule, mense e scuolabus.</p>
   </section>
 
@@ -177,15 +213,15 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <span class="chip">Plot twist</span>
     <span class="sticker">💳</span>
     <h2>Interessi sul debito</h2>
-    <div class="big"><span data-n="4.08" data-d="2">0</span><small> €</small></div>
-    <p>al giorno, quasi quanto la scuola. Negli anni lo Stato si è fatto prestare soldi: è il <u data-w="debito">debito pubblico</u>. Questi sono solo gli <u data-w="interessi">interessi</u>: come quando un amico ti presta 10 € e tu gliene ridai 11.</p>
+    <div class="big"><span data-k="intG" data-d="2">0</span><small> €</small></div>
+    <p>al giorno, <span data-f="intScuola"></span>. Negli anni lo Stato si è fatto prestare soldi: è il <u data-w="debito">debito pubblico</u>. Questi sono solo gli <u data-w="interessi">interessi</u>: come quando un amico ti presta 10 € e tu gliene ridai 11.</p>
   </section>
 
   <section class="slide o">
     <span class="chip">Confronto</span>
     <h2>Gli interessi a confronto con altre spese</h2>
-    <div class="cmp"><div><span>Interessi sul debito</span><em>4,08 €</em><i><b style="--w:100.0%"></b></i></div><div><span>Difesa</span><em>1,32 €</em><i><b style="--w:32.4%"></b></i></div><div><span>Ambiente</span><em>0,92 €</em><i><b style="--w:22.5%"></b></i></div><div><span>Ricerca di base</span><em>0,59 €</em><i><b style="--w:14.5%"></b></i></div><div><span>Università</span><em>0,43 €</em><i><b style="--w:10.5%"></b></i></div></div>
-    <p>Gli interessi costano quasi 10 volte le università. Ogni euro in più di debito oggi sono interessi da pagare domani, al posto di altro.</p>
+    <div class="cmp" id="cmp-int"></div>
+    <p>Gli interessi costano <span data-f="intUni"></span> le università. Ogni euro in più di debito oggi sono interessi da pagare domani, al posto di altro.</p>
   </section>
 
   <section class="slide y">
@@ -198,15 +234,15 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <span class="chip">Anche tu paghi le tasse</span>
     <span class="sticker">🛍️</span>
     <h2>Ogni volta che compri qualcosa</h2>
-    <p>Su una felpa da 30 € ci sono 5,41 € di <u data-w="iva">IVA</u>. Sulla benzina, le bollette e le sigarette ci sono anche le <u data-w="accise">accise</u>.</p>
-    <div class="cmp"><div><span>IVA, al giorno a testa</span><em>6,75 €</em><i><b style="--w:100.0%"></b></i></div><div><span>Accise e imposte sui consumi</span><em>4,60 €</em><i><b style="--w:68.1%"></b></i></div></div>
-    <p class="note">Anche un ragazzo senza stipendio contribuisce: IVA e accise sono quasi un quarto delle entrate dello Stato.</p>
+    <p>Su una felpa da 30 € ci sono <span data-f="felpa"></span> € di <u data-w="iva">IVA</u><span data-f="felpaNota"></span>. Sulla benzina, le bollette e le sigarette ci sono anche le <u data-w="accise">accise</u>.</p>
+    <div class="cmp" id="cmp-iva"></div>
+    <p class="note">Anche un ragazzo senza stipendio contribuisce: IVA e accise sono <span data-f="ivaQuota"></span> delle entrate dello Stato.</p>
   </section>
 
   <section class="slide y">
     <span class="chip">Entrate, al giorno a testa</span>
     <h2>E i soldi da dove arrivano?</h2>
-    <div class="cmp"><div><span><u data-w="contributi">Contributi</u></span><em>12,93 €</em><i><b style="--w:100.0%"></b></i></div><div><span><u data-w="irpef">IRPEF</u></span><em>12,72 €</em><i><b style="--w:98.4%"></b></i></div><div><span><u data-w="iva">IVA</u></span><em>6,75 €</em><i><b style="--w:52.2%"></b></i></div><div><span><u data-w="accise">Accise</u> e consumi</span><em>4,60 €</em><i><b style="--w:35.6%"></b></i></div><div><span><u data-w="irap">IRAP</u>, <u data-w="imu">IMU</u> e simili</span><em>3,04 €</em><i><b style="--w:23.5%"></b></i></div><div><span>Tasse delle aziende (<u data-w="ires">IRES</u>)</span><em>2,73 €</em><i><b style="--w:21.1%"></b></i></div><div><span>Ticket, rette, biglietti</span><em>2,41 €</em><i><b style="--w:18.6%"></b></i></div><div><span>Fondi UE, affitti e altro</span><em>2,98 €</em><i><b style="--w:23.0%"></b></i></div></div>
+    <div class="cmp" id="cmp-ent"></div>
     <p class="note">Contributi e IRPEF si vedono in busta paga. IVA e accise si pagano a ogni acquisto, a qualsiasi età.</p>
   </section>
 
@@ -214,30 +250,59 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <span class="chip">I conti non tornano</span>
     <h2>Entra meno di quanto si spende</h2>
     <div class="flow">
-      <div><span>Tasse e contributi, al giorno</span><b>48,16 €</b></div>
-      <div><span>Spesa, al giorno</span><b>51,56 €</b></div>
-      <div><span>Mancano</span><b>3,40 €</b></div>
+      <div><span>Tasse e contributi, al giorno</span><b><span data-f="entG"></span> €</b></div>
+      <div><span>Spesa, al giorno</span><b><span data-f="spesaG"></span> €</b></div>
+      <div><span>Mancano</span><b><span data-f="mancaG"></span> €</b></div>
     </div>
-    <p>Quei 3,40 € al giorno sono il <u data-w="deficit">deficit</u>. Lo Stato li prende in prestito vendendo <u data-w="btp">BTP e BOT</u>: come pagare con la carta di credito. Così il debito cresce, e l'anno dopo ci sono più interessi da pagare.</p>
+    <p>Quei <span data-f="mancaG"></span> € al giorno sono il <u data-w="deficit">deficit</u>. Lo Stato li prende in prestito vendendo <u data-w="btp">BTP e BOT</u>: come pagare con la carta di credito. Così il debito cresce, e l'anno dopo ci sono più interessi da pagare.</p>
   </section>
 
   <section class="slide o">
     <span class="chip">Il conto di tutti gli anni</span>
     <span class="sticker">🧾</span>
     <h2>Il debito pubblico, a testa</h2>
-    <div class="big" style="font-size:clamp(56px,18vw,96px)"><span data-n="50343">0</span><small> €</small></div>
-    <p>Tutti i prestiti degli anni passati non ancora restituiti: 2.967 miliardi alla fine del 2024, divisi per ogni persona che vive in Italia. Non vanno ridati tutti insieme: quando un prestito scade, spesso se ne chiede uno nuovo. Ma gli interessi si pagano ogni anno.</p>
+    <div class="big" style="font-size:clamp(56px,18vw,96px)"><span data-k="debTesta">0</span><small> €</small></div>
+    <p>Tutti i prestiti degli anni passati non ancora restituiti: <span data-f="debMld"></span> miliardi alla fine del <span data-f="anno"></span>, divisi per ogni persona che vive in Italia. Non vanno ridati tutti insieme: quando un prestito scade, spesso se ne chiede uno nuovo. Ma gli interessi si pagano ogni anno.</p>
   </section>
 
-  <section class="slide k" id="last">
+  <section class="slide k" id="scontrino">
     <span class="chip">Il tuo scontrino</span>
     <div class="receipt" id="rc"></div>
+    <p class="next">Tocca per vedere com'è andata negli anni →</p>
+  </section>
+
+  <section class="slide b sc" id="tendenza">
+    <span class="chip">Com'è andata dal 2001</span>
+    <h2>Il <span data-f="anno"></span> e gli altri anni</h2>
+    <div class="seg" role="group" aria-label="Come mostrare gli euro"><button type="button" data-m="allora" aria-pressed="true">Euro di allora</button><button type="button" data-m="2024" aria-pressed="false">Euro del 2024</button></div>
+    <div class="lg"><span style="--c:#fff">Spesa al giorno</span><span style="--c:#ffd60a">Entrate al giorno</span><span style="--c:#ff5c9a">Mancano</span><span class="o25">2025, solo totali: <u data-w="anno2025">perché?</u></span></div>
+    <svg class="chart" id="chart" viewBox="0 0 330 180" role="img"></svg>
+    <p class="tip" id="infl"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="why" id="why"></div>
+    <div class="yrs" id="yrs"></div>
+  </section>
+
+  <section class="slide l sc" id="fine">
+    <span class="chip">Le voci anno per anno</span>
+    <h2>Come sono cambiate le spese</h2>
+    <div class="seg" role="group" aria-label="Come mostrare gli euro"><button type="button" data-m="allora" aria-pressed="true">Euro di allora</button><button type="button" data-m="2024" aria-pressed="false">Euro del 2024</button></div>
+    <p class="note" id="mini-nota"></p>
+    <div class="mini" id="mini"></div>
     <button id="again" type="button">Ricomincia</button>
     <div class="ends">
+      <button class="link" id="pick-open" type="button">📅 Guarda gli altri anni</button>
       <a class="link" href="https://marvinbonazzo.github.io/scontrino-stipendio/">Scontrino dello Stipendio</a>
       <button class="link src" id="info-open" type="button">Fonti, calcoli e numeri interi</button>
     </div>
   </section>
+
+  <div class="info pick" id="pick" hidden role="dialog" aria-labelledby="pick-t">
+    <div class="info-top"><h3 id="pick-t">Scegli un anno</h3><button class="x" id="pick-x" type="button" aria-label="Chiudi">✕</button></div>
+    <p>Ogni anno ha la sua storia completa, dalla prima schermata allo scontrino. Sotto l'anno: quanto ha speso lo Stato al giorno per ogni residente, in euro di quell'anno.</p>
+    <div class="years" id="years"></div>
+    <p>Il 2025 non ha ancora la sua storia: tocca il riquadro per sapere perché.</p>
+  </div>
 
   <div class="info" id="info" hidden role="dialog" aria-labelledby="info-t">
     <div class="info-top"><h3 id="info-t">Fonti, calcoli e numeri interi</h3><button class="x" id="info-x" type="button" aria-label="Chiudi">✕</button></div>
@@ -253,101 +318,310 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 
 <script>
 {
-const POP = 58934177, M = 1e6;
-const V = [
-  ["🧓","Pensioni",359572,"#ff7a1a"],
-  ["🏥","Sanità",146075,"#ff5c9a"],
-  ["🤝","Sussidi e assistenza",108563,"#4361ff"],
-  ["🎒","Scuola",89180,"#b9a3ff"],
-  ["💳","Interessi sul debito",87789,"#111111"],
-  ["🏛️","Funzionamento dello Stato",82625,"#2ec4b6"],
-  ["🏭","Aiuti all'economia",60557,"#c9c2b0"],
-  ["🚆","Trasporti",51824,"#c9c2b0"],
-  ["🚓","Sicurezza e giustizia",39094,"#c9c2b0"],
-  ["🪖","Difesa",28301,"#c9c2b0"],
-  ["♻️","Ambiente",19828,"#c9c2b0"],
-  ["⚽","Cultura e sport",18774,"#c9c2b0"],
-  ["💡","Casa e territorio",16973,"#c9c2b0"]
+/* DATI-INIZIO: generato da scripts/dati_anni.py, non modificare a mano */
+const DATI = {
+  2001:{"pop":56993270,"v":[180087,79689,36024,58134,80210,59419,31016,24899,24132,15306,10740,9522,7600],"ent":[154011,136947,77823,61830,43048,40351,27730,18302,8100,7011,0],"debito":1420027,"san":[34520,25135,14938,3072],"sus":[17448,10484,5044,1347],"ric":7022,"uni":5544,"ipca":75.9},
+  2002:{"pop":57186378,"v":[181018,84008,38428,60378,74700,63908,32019,25502,25736,15506,11563,9451,8009],"ent":[161691,138552,80032,64160,45886,34765,28685,18106,9111,10202,0],"debito":1436142,"san":[36438,27001,15201,3174],"sus":[19816,10205,5384,1250],"ric":7468,"uni":6039,"ipca":77.9},
+  2003:{"pop":57611990,"v":[195567,86930,42500,64001,70125,66724,31683,25181,27531,17466,11593,9932,8038],"ent":[168733,140720,79099,65547,46091,31167,28260,19436,8561,24510,0],"debito":1470951,"san":[38280,28112,14879,3363],"sus":[21828,11288,6027,1371],"ric":7423,"uni":6291,"ipca":80.1},
+  2004:{"pop":58044368,"v":[204054,95319,44696,63427,70257,67879,30212,26741,27611,18544,11862,10877,8622],"ent":[176713,145575,81515,71592,46048,33150,29354,22899,7881,14936,0],"debito":1526472,"san":[42493,30619,16153,3668],"sus":[22653,11905,6607,1368],"ric":7721,"uni":6530,"ipca":81.9},
+  2005:{"pop":58288996,"v":[211344,101690,45465,67154,70779,70418,31087,28448,28678,18913,12106,10810,8474],"ent":[182056,150818,85324,72623,50112,33669,30348,22121,8470,8384,0],"debito":1591674,"san":[44991,33770,16445,3943],"sus":[22613,11938,7210,1396],"ric":8189,"uni":6845,"ipca":83.7},
+  2006:{"pop":58510725,"v":[220096,106836,47954,68488,71632,71427,32289,44846,28462,18816,11634,10585,8805],"ent":[184419,162418,92221,78907,53839,43919,30538,21965,10044,7360,0],"debito":1657479,"san":[47786,35156,17141,4115],"sus":[23671,12996,7613,1491],"ric":8310,"uni":6707,"ipca":85.6},
+  2007:{"pop":59001769,"v":[230371,107648,50841,72375,78497,69792,30462,33598,29222,19329,12877,11422,9290],"ent":[203167,175289,95567,79825,56866,50588,32721,21968,10301,7929,1],"debito":1677897,"san":[48291,35693,16625,4183],"sus":[24889,13801,7471,2283],"ric":8808,"uni":7571,"ipca":87.3},
+  2008:{"pop":59420592,"v":[240083,114568,54487,71130,82214,74446,30823,32255,28846,21447,13763,11426,9402],"ent":[213021,184536,93698,77795,51005,47902,33450,22650,10426,7929,5],"debito":1739109,"san":[51993,38142,16785,4495],"sus":[26091,14390,9172,2222],"ric":8965,"uni":7789,"ipca":90.4},
+  2009:{"pop":59690316,"v":[248384,117133,63463,72503,72545,73622,37451,33761,30861,23635,13926,11566,9878],"ent":[212155,177236,86231,82411,45675,37457,34644,24262,8450,20090,16],"debito":1839806,"san":[52421,39513,17035,4931],"sus":[27580,16527,13478,2369],"ric":8866,"uni":7618,"ipca":91.1},
+  2010:{"pop":59948497,"v":[255082,119119,63072,71093,72091,72183,32772,31858,31114,22191,14115,10632,10395],"ent":[213719,181994,97042,82061,46591,36761,35556,23570,9669,11437,38],"debito":1921444,"san":[53306,40648,16796,5048],"sus":[27683,14767,14836,2361],"ric":8874,"uni":7575,"ipca":92.6},
+  2011:{"pop":60105185,"v":[260195,116980,62878,68081,78993,71196,33996,31654,31744,22560,14662,10524,9086],"ent":[216409,182673,98257,87241,47653,35871,37003,22530,10969,15439,177],"debito":1974408,"san":[52656,40409,15853,4905],"sus":[27233,15330,14852,2348],"ric":8468,"uni":7344,"ipca":95.3},
+  2012:{"pop":60277309,"v":[262883,115188,66862,66642,86369,70247,39759,30782,30632,20861,14447,9946,9682],"ent":[215908,191844,95768,89899,62127,37780,37762,23344,9249,11671,271],"debito":2055840,"san":[51765,40276,14824,4895],"sus":[28987,15615,16858,2153],"ric":8789,"uni":7082,"ipca":98.4},
+  2013:{"pop":60345917,"v":[267608,114244,69936,66794,80699,72430,37876,30479,30675,19783,15679,10777,8252],"ent":[215396,191720,93571,91125,57560,40422,40120,24471,11134,13049,291],"debito":2137705,"san":[49905,40632,15249,4764],"sus":[29683,15754,19240,2315],"ric":7992,"uni":7143,"ipca":99.7},
+  2014:{"pop":60295497,"v":[267758,115261,76252,66821,77495,68863,44123,30123,30317,19320,15185,10628,7486],"ent":[214431,193485,96567,95428,60298,35162,40478,25319,12277,10104,287],"debito":2205114,"san":[49168,41647,16057,4810],"sus":[29972,15756,19090,8541],"ric":7853,"uni":6827,"ipca":99.9},
+  2015:{"pop":60163712,"v":[272063,115779,80417,67186,71314,65614,46860,31594,30784,19722,15461,11374,7526],"ent":[219173,200226,100345,92150,57792,33423,42337,27600,11565,10131,275],"debito":2242020,"san":[48744,40832,17399,4863],"sus":[30134,15420,19296,12305],"ric":7935,"uni":6686,"ipca":100.0},
+  2016:{"pop":60066734,"v":[271829,116516,82018,67314,69730,67487,40971,30441,30887,22051,15617,13253,6923],"ent":[220753,200275,102086,96358,46704,36040,42079,21331,11800,16463,263],"debito":2288716,"san":[48761,41364,17528,4833],"sus":[30490,16057,19264,13109],"ric":7707,"uni":6590,"ipca":99.9},
+  2017:{"pop":59937769,"v":[276411,117950,82982,69156,68783,65789,49678,30873,31680,22314,15372,13309,6719],"ent":[225994,203811,107576,94370,48914,35987,41866,24027,11866,12649,279],"debito":2333222,"san":[49346,42239,17282,5120],"sus":[30774,16682,18145,14255],"ric":8616,"uni":6408,"ipca":101.3},
+  2018:{"pop":59816673,"v":[281645,119526,84665,70300,67778,68753,43359,31767,32503,21995,15334,14137,7256],"ent":[234144,204904,109333,95929,50977,32843,43950,21711,13920,12357,255],"debito":2385770,"san":[49557,43462,17617,5075],"sus":[31200,16965,18387,15344],"ric":9296,"uni":6384,"ipca":102.5},
+  2019:{"pop":59641488,"v":[289899,121075,89015,71368,63712,68466,42462,33457,32921,23060,16378,14415,7371],"ent":[242022,212504,111464,97960,52093,35101,44305,22097,17891,11823,261],"debito":2415546,"san":[49856,45028,16388,5802],"sus":[32047,16685,19192,17704],"ric":9492,"uni":6582,"ipca":103.2},
+  2020:{"pop":59236213,"v":[297667,130297,119395,72141,60544,73319,64579,34241,33513,22726,16187,13965,9722],"ent":[230295,207373,99683,85093,46404,34094,38537,21095,18316,10579,268],"debito":2578065,"san":[52842,47049,17405,8417],"sus":[33258,17412,41234,23690],"ric":10104,"uni":6305,"ipca":103.0},
+  2021:{"pop":59030133,"v":[303919,135909,111702,77157,66673,75136,82692,41617,33899,24994,17583,16254,44994],"ent":[247535,223116,120980,89789,51331,34412,44036,28677,16674,12431,259],"debito":2686753,"san":[55090,49246,16911,9540],"sus":[35025,18838,26057,28721],"ric":10283,"uni":6784,"ipca":105.0},
+  2022:{"pop":58997201,"v":[316577,137431,110568,80066,85287,77106,88130,41390,35200,24037,18171,17785,65879],"ent":[260182,225358,138533,79319,61996,52960,46814,39143,17631,13770,328],"debito":2764638,"san":[56456,50576,17319,8413],"sus":[34621,26621,17939,28467],"ric":11100,"uni":7685,"ipca":114.2},
+  2023:{"pop":58971230,"v":[341259,139650,108078,84356,80248,77986,76949,47485,36209,25513,18627,17810,95037],"ent":[268125,250885,140096,90143,61201,58564,50029,46911,16313,13960,294],"debito":2870272,"san":[57241,51921,18701,6610],"sus":[35911,29917,19345,19702],"ric":12080,"uni":8227,"ipca":120.9},
+  2024:{"pop":58934177,"v":[359572,146075,108563,89180,87789,82625,60557,51824,39094,28301,19828,18774,16973],"ent":[278140,273638,145187,99042,65371,58665,51753,34434,16729,13066,0],"debito":2966900,"san":[60251,53805,20337,6748],"sus":[37782,32266,20257,14982],"ric":12757,"uni":9144,"ipca":122.3},
+};
+const SOLO_TOTALI = {anno:2025,"pop":58942828,"spesa":1157239,"entrate":1087503,"debito":3097093,"ipca":124.3};
+/* DATI-FINE */
+
+const M = 1e6, BASE = 2024, ANNI = Object.keys(DATI).map(Number);
+/* Le 13 voci di spesa: emoji, nome, colore. I milioni di ogni anno sono in DATI[anno].v, nello stesso ordine */
+const VOCI = [
+  ["🧓","Pensioni","#ff7a1a"],
+  ["🏥","Sanità","#ff5c9a"],
+  ["🤝","Sussidi e assistenza","#4361ff"],
+  ["🎒","Scuola","#b9a3ff"],
+  ["💳","Interessi sul debito","#111111"],
+  ["🏛️","Funzionamento dello Stato","#2ec4b6"],
+  ["🏭","Aiuti all'economia","#c9c2b0"],
+  ["🚆","Trasporti","#c9c2b0"],
+  ["🚓","Sicurezza e giustizia","#c9c2b0"],
+  ["🪖","Difesa","#c9c2b0"],
+  ["♻️","Ambiente","#c9c2b0"],
+  ["⚽","Cultura e sport","#c9c2b0"],
+  ["💡","Casa e territorio","#c9c2b0"]
 ];
-const day = t => t*M/POP/365;
+/* Le entrate: nomi delle righe del pannello fonti, nello stesso ordine di DATI[anno].ent */
+const ENTRATE = ["Contributi sociali","IRPEF e altre imposte sui redditi delle persone","IVA","Accise e altre imposte sui consumi","IRAP, IMU e altre imposte sulla produzione","IRES, imposte sugli utili delle società","Vendita di servizi: ticket, rette, tariffe","Trasferimenti, compresi i fondi UE","Interessi, affitti e dividendi","Altre imposte","Altre piccole entrate"];
+
+/* Cosa è successo: una o due frasi di fatti per anno, senza giudizi. Gli anni che non sono qui ricevono una frase fatta con i numeri */
+const NOTE = {
+  2001: `Ultimo anno della <u data-w="lira">lira</u>: dal 1° gennaio 2002 si paga in euro. Qui i conti sono già trasformati in euro.`,
+  2002: `Il primo anno con monete e banconote in euro nel portafoglio.`,
+  2007: `Il <u data-w="deficit">deficit</u> più basso di tutti questi anni: entra quasi quanto si spende.`,
+  2008: `Scoppia una grande crisi finanziaria nel mondo, partita dalle banche degli Stati Uniti.`,
+  2009: `La crisi arriva su aziende e lavoratori: si guadagna meno, quindi entrano meno tasse.`,
+  2011: `In Europa chi presta soldi agli Stati ha paura di non riaverli: all'Italia chiede <u data-w="interessi">interessi</u> più alti. A fine anno arrivano tagli e nuove tasse.`,
+  2012: `Tagli e nuove tasse per prendere meno soldi in prestito: arriva l'<u data-w="imu">IMU</u>, anche sulla casa dove si abita, e si va in pensione più tardi.`,
+  2013: `Da ottobre l'<u data-w="iva">IVA</u> sale dal 21% al 22%.`,
+  2014: `Molti lavoratori dipendenti ricevono 80 € in più al mese in busta paga.`,
+  2015: `Nasce la <u data-w="naspi">NASpI</u>, l'assegno per chi perde il lavoro.`,
+  2016: `Non si paga più la tassa del Comune sulla casa dove si abita, tranne che per le case di lusso.`,
+  2019: `Arrivano il <u data-w="rdc">reddito di cittadinanza</u>, un aiuto per chi è povero, e <u data-w="quota100">Quota 100</u>, per andare in pensione qualche anno prima.`,
+  2020: `Arriva il Covid: si spende di più per ospedali, <u data-w="cassa">cassa integrazione</u> e aiuti a chi non può lavorare, mentre entrano meno tasse.`,
+  2021: `Ancora Covid, e i vaccini per tutti. Partono i fondi europei del <u data-w="pnrr">PNRR</u> e crescono i bonus per sistemare le case, come il <u data-w="superbonus">Superbonus</u>.`,
+  2022: `Con la guerra in Ucraina salgono i prezzi di luce e gas: lo Stato aiuta a pagare le bollette. Arriva l'<u data-w="assegno">assegno unico</u> per i figli.`,
+  2023: `Si spende ancora tanto per i bonus sulle case, come il <u data-w="superbonus">Superbonus</u>: nei conti pubblici contano come spesa.`,
+  2024: `I bonus sulle case diventano molto più piccoli e la spesa scende: il <u data-w="deficit">deficit</u> si dimezza. Gli <u data-w="interessi">interessi</u> sul debito salgono.`
+};
+
+const $ = id => document.getElementById(id);
 const eur = (n,d=2) => n.toLocaleString("it-IT",{useGrouping:"always",minimumFractionDigits:d,maximumFractionDigits:d});
-const tot = V.reduce((a,v)=>a+v[2],0);
-
-/* 100 monetine: le prime 6 voci con il loro colore, il resto insieme */
-const groups = V.slice(0,6).map(v=>[v[1],v[2],v[3]]).concat([["Tutto il resto",V.slice(6).reduce((a,v)=>a+v[2],0),"#f4f1e8"]]);
-const raw = groups.map(g=>g[1]/tot*100), fl = raw.map(Math.floor);
-let left = 100 - fl.reduce((a,b)=>a+b,0);
-raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>fl[i]++);
-let k = 0;
-document.getElementById("waffle").innerHTML = groups.map((g,i)=>Array.from({length:fl[i]},()=>`<span style="background:${g[2]};transition-delay:${(k++)*8}ms"></span>`).join("")).join("");
-document.getElementById("leg").innerHTML = groups.map((g,i)=>`<span style="--c:${g[2]}">${g[0]} ${fl[i]}</span>`).join("");
-
-/* scontrino finale.
-   Arrotondando ogni riga al centesimo la somma non torna col totale (51,58 invece di 51,56).
-   Sistemo i centesimi in più o in meno sulle righe dove la correzione resta più vicina al valore vero
-   (sempre meno di 1 centesimo), lasciando stare le voci che compaiono anche nelle storie. */
-const NELLE_STORIE = new Set(["Pensioni","Sanità","Scuola","Interessi sul debito","Difesa","Ambiente"]);
-const exact = V.map(v=>day(v[2])*100), cents = exact.map(Math.round);
-const diff = Math.round(day(tot)*100) - cents.reduce((a,b)=>a+b,0), step = Math.sign(diff);
-V.map((v,i)=>i).filter(i=>!NELLE_STORIE.has(V[i][1]))
-  .sort((a,b)=>Math.abs(cents[a]+step-exact[a]) - Math.abs(cents[b]+step-exact[b]))
-  .slice(0,Math.abs(diff)).forEach(i=>cents[i]+=step);
-document.getElementById("rc").innerHTML = `
-  <h3>SCONTRINO DELLO STATO</h3>
-  <div class="c">Scontrino di un giorno qualunque<br>del 2024, per 1 residente</div><hr>
-  ${V.map((v,i)=>`<div class="row"><span>${v[0]}</span><span class="n"><span>${v[1]}</span></span><span class="v">${eur(cents[i]/100)} €</span></div>`).join("")}
-  <hr><div class="row tot"><span class="n"><span>TOTALE</span></span><span class="v">${eur(day(tot))} €</span></div>
-  <div class="row"><span class="n"><span>Pagato con tasse</span></span><span class="v">48,16 €</span></div>
-  <div class="row"><span class="n"><span>Messo sul conto (debito)</span></span><span class="v">3,40 €</span></div>
-  <div class="bc"></div>
-  <div class="c">GRAZIE E ARRIVEDERCI<br>al 2025</div>
-  <div class="src">Numeri veri: spesa e entrate pubbliche 2024 (<u data-w="eurostat">Eurostat</u>, <u data-w="cofog">COFOG</u>), debito pubblico a fine 2024 (Banca d'Italia), 58,9 milioni di residenti (<u data-w="istat">ISTAT</u>, 1° gennaio 2025). Non è quanto paghi tu: è la spesa totale divisa per tutti.</div>`;
-
-/* Pannello fonti e calcoli: gli stessi numeri delle storie, ma interi (in euro, per tutta l'Italia) e con le formule */
-const ENTRATE = [["Contributi sociali",278140],["IRPEF e altre imposte sui redditi delle persone",273638],["IVA",145187],["Accise e altre imposte sui consumi",99042],["IRAP, IMU e altre imposte sulla produzione",65371],["IRES, imposte sugli utili delle società",58665],["Vendita di servizi: ticket, rette, tariffe",51753],["Trasferimenti, compresi i fondi UE",34434],["Interessi, affitti e dividendi",16729],["Altre imposte",13066]];
-const DEBITO = 2966900;   // milioni di euro, Banca d'Italia, fine 2024
-const intero = m => (m*M).toLocaleString("it-IT",{useGrouping:"always"}) + " €";
 const num = n => n.toLocaleString("it-IT",{useGrouping:"always"});
-const tab = (rows, totName) => `<table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${intero(r[1])}</td></tr>`).join("")}<tr class="tot"><td>${totName}</td><td>${intero(rows.reduce((a,r)=>a+r[1],0))}</td></tr></table>`;
-const entTot = ENTRATE.reduce((a,r)=>a+r[1],0);
-document.getElementById("info-body").innerHTML = `
-  <h4>Spesa pubblica 2024, per voce</h4>
-  <p>Tutto quello che hanno speso Stato, Regioni, Comuni e INPS insieme nel 2024.</p>
-  ${tab(V.map(v=>[v[0]+" "+v[1], v[2]]), "Totale spesa")}
-  <small>Fonte: <u data-w="eurostat">Eurostat</u>, spesa delle amministrazioni pubbliche per funzione (<u data-w="cofog">COFOG</u>), tabella gov_10a_exp. Eurostat pubblica i dati in milioni di euro: gli ultimi sei zeri vengono da lì.</small>
+const intero = m => (m*M).toLocaleString("it-IT",{useGrouping:"always"}) + " €";
+const r2 = n => Math.round(n*100)/100;
+const cap = s => s.replace(/^(<[^>]+>)?(\S)/, (m,t,c)=>(t||"")+c.toUpperCase());
+const sum = a => a.reduce((x,y)=>x+y,0);
 
-  <h4>Entrate pubbliche 2024</h4>
-  ${tab(ENTRATE, "Totale entrate")}
-  <small>Fonte: Eurostat, conti delle amministrazioni pubbliche, tabella gov_10a_main.</small>
+let Y = BASE, D = DATI[BASE], prezzi = "allora";
+const day = (t, pop=D.pop) => t*M/pop/365;
+const tot = d => sum(d.v);
+/* Euro del 2024: gli euro di un anno moltiplicati per l'indice dei prezzi del 2024 diviso quello di quell'anno */
+const k24 = ipca => prezzi==="2024" ? DATI[BASE].ipca/ipca : 1;
 
-  <h4>Deficit e debito</h4>
-  <div class="f">Spesa − entrate = ${intero(tot)} − ${intero(entTot)}<br>= <b>${intero(tot-entTot)}</b> di <u data-w="deficit">deficit</u> nel 2024</div>
-  <div class="f"><u data-w="debito">Debito pubblico</u> a fine 2024: <b>${intero(DEBITO)}</b></div>
-  <small>Fonte del debito: Banca d'Italia, «Finanza pubblica: fabbisogno e debito», dato di fine 2024 rivisto a febbraio 2026.</small>
+/* Frazioni in parole, per ragazzi: "quasi 1 euro su 3", "un quarto"… */
+function frazione(p, scelte){
+  let best = scelte[0]; for (const s of scelte) if (Math.abs(p-s[0]) < Math.abs(p-best[0])) best = s;
+  const adv = Math.abs(p-best[0]) < .004 ? "circa" : p < best[0] ? "quasi" : "più di";
+  return [adv, best[1], best[2]];
+}
+/* Barre di confronto: larghezze calcolate sulle cifre arrotondate che si vedono */
+function barre(righe){
+  const vals = righe.map(r=>r2(r[1])), mx = Math.max(...vals);
+  return righe.map((r,i)=>`<div><span>${r[0]}</span><em>${eur(vals[i])} €</em><i><b style="--w:${(vals[i]/mx*100).toFixed(1)}%"></b></i></div>`).join("");
+}
+const ivaAliquota = y => y<=2011 ? 20 : y<=2013 ? 21 : 22;   // aliquota ordinaria in vigore per la maggior parte dell'anno
 
-  <h4>Residenti</h4>
-  <div class="f"><b>${num(POP)}</b> persone al 1° gennaio 2025</div>
-  <small>Fonte: <u data-w="istat">ISTAT</u>, popolazione residente.</small>
+/* Una storia intera per l'anno y */
+function render(y){
+  Y = y; D = DATI[y];
+  const T = tot(D), v = D.v.map(x=>day(x)), e = D.ent.map(x=>day(x)), entTot = sum(D.ent);
+  const spesaG = r2(day(T)), entG = r2(day(entTot)), mancaG = r2(spesaG-entG);
+  const F = {
+    anno: y,
+    mese: num(Math.round(T*M/D.pop/12/10)*10),
+    p3: Math.round((D.v[0]+D.v[1]+D.v[2])/T*100),
+    spesaG: eur(spesaG), entG: eur(entG), mancaG: eur(mancaG),
+    debMld: num(Math.round(D.debito/1000)),
+    felpa: eur(30*ivaAliquota(y)/(100+ivaAliquota(y))),
+    felpaNota: ivaAliquota(y)===22 ? "" : ` (nel ${y} l'IVA era al ${ivaAliquota(y)}%)`
+  };
+  const p3 = (D.v[0]+D.v[1]+D.v[2])/T;
+  F.meta = p3 >= .5 ? "Più della metà" : p3 >= .45 ? "Quasi la metà" : "Una gran parte";
+  const [pa, pt, plur] = frazione(D.v[0]/T, [[1/3,"1 euro su 3",0],[3/10,"3 euro su 10",1],[1/4,"1 euro su 4",0]]);
+  F.pensQuota = cap(`${pa} ${pt} ${plur ? "vanno" : "va"}`);
+  const prev = day(D.san[3]);
+  F.prev = prev < 1 ? `${Math.round(prev*100)} centesimi` : `${eur(prev)} €`;
+  const quotaPrev = D.san[3]/D.v[1]*100;
+  F.prevQuota = quotaPrev % 1 >= .5 ? `meno di ${Math.ceil(quotaPrev)} €` : `poco più di ${Math.floor(quotaPrev)} €`;
+  const fam = y >= 2022 ? `l'<u data-w="assegno">assegno unico</u> per i figli` : `gli <u data-w="anf">assegni familiari</u> per i figli`;
+  const dis = y >= 2015 ? `la <u data-w="naspi">NASpI</u> per chi perde il lavoro` : `l'<u data-w="disoccupazione">indennità di disoccupazione</u> per chi perde il lavoro`;
+  F.susNota = `${cap(fam)} e ${dis} sono qui.`;
+  const ri = D.v[4]/D.v[3];
+  F.intScuola = ri >= 1.15 ? "più che per la scuola" : ri >= 1.01 ? "un po' più che per la scuola" : ri >= .99 ? "quanto la scuola" : ri >= .85 ? "quasi quanto la scuola" : "meno che per la scuola";
+  const ru = D.v[4]/D.uni, n = Math.round(ru);
+  F.intUni = `${ru < n-.05 ? "quasi" : ru > n+.05 ? "più di" : "circa"} ${n} volte`;
+  const [ia, it] = frazione((D.ent[2]+D.ent[3])/entTot, [[1/2,"la metà"],[1/3,"un terzo"],[1/4,"un quarto"],[1/5,"un quinto"]]);
+  F.ivaQuota = `${ia} ${it}`;
+  document.querySelectorAll("[data-f]").forEach(el=>{ el.innerHTML = F[el.dataset.f]; });
 
-  <h4>I calcoli delle storie</h4>
-  <p>Ogni cifra «al giorno, a testa» è il totale diviso per i residenti e per 365 giorni.</p>
-  <div class="f">Spesa al giorno a testa<br>= ${intero(tot)} ÷ ${num(POP)} ÷ 365<br>= <b>${eur(day(tot))} €</b></div>
-  <div class="f">Pensioni al giorno a testa<br>= ${intero(V[0][2])} ÷ ${num(POP)} ÷ 365<br>= <b>${eur(day(V[0][2]))} €</b></div>
-  <div class="f">Spesa in un anno a testa<br>= ${intero(tot)} ÷ ${num(POP)}<br>= <b>${eur(tot*M/POP,0)} €</b></div>
-  <div class="f">Debito a testa<br>= ${intero(DEBITO)} ÷ ${num(POP)}<br>= <b>${eur(DEBITO*M/POP,0)} €</b></div>
-  <p>Le 100 monetine sono la parte di ogni voce sul totale della spesa, arrotondata. Nello scontrino ogni riga è arrotondata al centesimo e alcuni centesimi sono sistemati perché la somma torni con il totale.</p>
+  /* numeri giganti animati */
+  const K = { spesaG: day(T), spesaA: T*M/D.pop, pensG: v[0], sanG: v[1], scuolaG: v[3], intG: v[4], debTesta: D.debito*M/D.pop };
+  document.querySelectorAll("[data-k]").forEach(el=>{ const d = +(el.dataset.d||0); el.dataset.n = (Math.round(K[el.dataset.k]*10**d)/10**d).toFixed(d); el.textContent = "0"; });
 
-  <h4>Fonti</h4>
-  <ul>
-    <li><a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table" target="_blank" rel="noopener">Eurostat, gov_10a_exp</a>: spesa per funzione</li>
-    <li><a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table" target="_blank" rel="noopener">Eurostat, gov_10a_main</a>: entrate e spese totali</li>
-    <li><a href="https://www.bancaditalia.it/pubblicazioni/finanza-pubblica/" target="_blank" rel="noopener">Banca d'Italia, Finanza pubblica</a>: debito</li>
-    <li><a href="https://demo.istat.it/" target="_blank" rel="noopener">ISTAT, demografia</a>: residenti</li>
-  </ul>
-  <p>Quanto ci metti tu, partendo dal tuo stipendio, lo vedi sullo <a href="https://marvinbonazzo.github.io/scontrino-stipendio/">Scontrino dello Stipendio</a>.</p>`;
+  /* barre di confronto */
+  $("cmp-contr").innerHTML = barre([["Pensioni pagate", v[0]], ["Contributi incassati", e[0]]]);
+  $("cmp-san").innerHTML = barre([["Ospedali", day(D.san[0])], ["Medici di base e visite", day(D.san[1])], ["Farmaci", day(D.san[2])], ["Prevenzione", day(D.san[3])]]);
+  $("cmp-sus").innerHTML = barre([["Invalidità e malattia", day(D.sus[0])], ["Famiglie con figli", day(D.sus[1])], ["Chi perde il lavoro", day(D.sus[2])], ["Chi è in povertà", day(D.sus[3])]]);
+  $("cmp-int").innerHTML = barre([["Interessi sul debito", v[4]], ["Difesa", v[9]], ["Ambiente", v[10]], ["Ricerca di base", day(D.ric)], ["Università", day(D.uni)]]);
+  $("cmp-iva").innerHTML = barre([["IVA, al giorno a testa", e[2]], ["Accise e imposte sui consumi", e[3]]]);
+  /* Entrate: le prime sette voci arrotondate, "il resto" fatto per differenza così la somma torna con il totale */
+  const sette = [e[0],e[1],e[2],e[3],e[4],e[5],e[6]].map(r2);
+  $("cmp-ent").innerHTML = barre([[`<u data-w="contributi">Contributi</u>`, sette[0]], [`<u data-w="irpef">IRPEF</u>`, sette[1]], [`<u data-w="iva">IVA</u>`, sette[2]], [`<u data-w="accise">Accise</u> e consumi`, sette[3]], [`<u data-w="irap">IRAP</u>, <u data-w="imu">IMU</u> e simili`, sette[4]], [`Tasse delle aziende (<u data-w="ires">IRES</u>)`, sette[5]], ["Ticket, rette, biglietti", sette[6]], ["Fondi UE, affitti e altro", r2(entG - sum(sette))]]);
+
+  /* 100 monetine: le prime 6 voci con il loro colore, il resto insieme */
+  const groups = VOCI.slice(0,6).map((x,i)=>[x[1],D.v[i],x[2]]).concat([["Tutto il resto",sum(D.v.slice(6)),"#f4f1e8"]]);
+  const raw = groups.map(g=>g[1]/T*100), fl = raw.map(Math.floor);
+  const left = 100 - sum(fl);
+  raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>fl[i]++);
+  let c = 0;
+  $("waffle").innerHTML = groups.map((g,i)=>Array.from({length:fl[i]},()=>`<span style="background:${g[2]};transition-delay:${(c++)*8}ms"></span>`).join("")).join("");
+  $("leg").innerHTML = groups.map((g,i)=>`<span style="--c:${g[2]}">${g[0]} ${fl[i]}</span>`).join("");
+
+  /* Scontrino. Arrotondando ogni riga al centesimo la somma può non tornare col totale (nel 2024: 51,58 invece di 51,56).
+     Sistemo i centesimi in più o in meno sulle righe dove la correzione resta più vicina al valore vero
+     (sempre meno di 1 centesimo), lasciando stare le voci che compaiono anche nelle storie. */
+  const NELLE_STORIE = new Set(["Pensioni","Sanità","Scuola","Interessi sul debito","Difesa","Ambiente"]);
+  const exact = v.map(x=>x*100), cents = exact.map(Math.round);
+  const diff = Math.round(spesaG*100) - sum(cents), step = Math.sign(diff);
+  VOCI.map((x,i)=>i).filter(i=>!NELLE_STORIE.has(VOCI[i][1]))
+    .sort((a,b)=>Math.abs(cents[a]+step-exact[a]) - Math.abs(cents[b]+step-exact[b]))
+    .slice(0,Math.abs(diff)).forEach(i=>cents[i]+=step);
+  const debFonte = y===BASE ? "Banca d'Italia" : `<u data-w="eurostat">Eurostat</u>`;
+  $("rc").innerHTML = `
+    <h3>SCONTRINO DELLO STATO</h3>
+    <div class="c">Scontrino di un giorno qualunque<br>del ${y}, per 1 residente</div><hr>
+    ${VOCI.map((x,i)=>`<div class="row"><span>${x[0]}</span><span class="n"><span>${x[1]}</span></span><span class="v">${eur(cents[i]/100)} €</span></div>`).join("")}
+    <hr><div class="row tot"><span class="n"><span>TOTALE</span></span><span class="v">${eur(spesaG)} €</span></div>
+    <div class="row"><span class="n"><span>Pagato con tasse</span></span><span class="v">${eur(entG)} €</span></div>
+    <div class="row"><span class="n"><span>Messo sul conto (debito)</span></span><span class="v">${eur(mancaG)} €</span></div>
+    <div class="bc"></div>
+    <div class="c">GRAZIE E ARRIVEDERCI<br>al ${y+1}</div>
+    <div class="src">Numeri veri: spesa e entrate pubbliche ${y} (<u data-w="eurostat">Eurostat</u>, <u data-w="cofog">COFOG</u>), debito pubblico a fine ${y} (${debFonte}), ${eur(D.pop/1e6,1)} milioni di residenti (<u data-w="istat">ISTAT</u>, 1° gennaio ${y+1}). Non è quanto paghi tu: è la spesa totale divisa per tutti.</div>`;
+
+  $("why").innerHTML = `<b>Cosa è successo nel ${y}:</b> ` + (NOTE[y] || notaDaiNumeri(y));
+  $("yrs").innerHTML = (DATI[y-1] ? `<button type="button" data-y="${y-1}">← ${y-1}</button>` : "") + (DATI[y+1] ? `<button type="button" data-y="${y+1}">${y+1} →</button>` : "");
+  tendenza(); voci(); infoPanel();
+  $("years").innerHTML = ANNI.map(a=>`<button type="button" data-y="${a}" aria-current="${a===y}"><b>${a}</b><span>${eur(r2(day(tot(DATI[a]),DATI[a].pop)))} €</span></button>`).join("") +
+    `<button type="button" class="off" data-w="anno2025"><b>${SOLO_TOTALI.anno}</b><span>perché manca?</span></button>`;
+  document.title = y===BASE ? "Scontrino dello Stato" : `Scontrino dello Stato · ${y}`;
+  glossario();
+}
+
+/* Per gli anni senza una nota scritta a mano: cosa è cambiato rispetto all'anno prima, solo con i numeri */
+function notaDaiNumeri(y){
+  const a = DATI[y], b = DATI[y-1];
+  const g = (d,t) => r2(day(t,d.pop));
+  const ds = r2(g(a,tot(a)) - g(b,tot(b))), de = r2(g(a,sum(a.ent)) - g(b,sum(b.ent)));
+  const mov = x => x > 0 ? `sale di ${eur(x)} €` : x < 0 ? `scende di ${eur(-x)} €` : "resta uguale";
+  return `nessun grande cambiamento. Rispetto al ${y-1} la spesa al giorno a testa ${mov(ds)}, le entrate ${mov(de)}.`;
+}
+
+/* Serie per il grafico e le schede: euro al giorno a testa, nel modo scelto */
+function serie(a){
+  const d = DATI[a];
+  if (d){ const kk = k24(d.ipca); return { spesa: day(tot(d),d.pop)*kk, entrate: day(sum(d.ent),d.pop)*kk, debito: d.debito*M/d.pop*kk }; }
+  const s = SOLO_TOTALI, kk = k24(s.ipca);
+  return { spesa: day(s.spesa,s.pop)*kk, entrate: day(s.entrate,s.pop)*kk, debito: s.debito*M/s.pop*kk };
+}
+function tendenza(){
+  const XS = ANNI.concat([SOLO_TOTALI.anno]), S = XS.map(serie);
+  const W = 330, H = 180, L = 26, R = 10, T = 8, B = 20;
+  const x = i => L + i*(W-L-R)/(XS.length-1), yv = val => T + (H-T-B)*(1 - val/60);
+  const pt = (k,i) => `${x(i).toFixed(1)},${yv(S[i][k]).toFixed(1)}`;
+  const n = ANNI.length;
+  const linea = (k,da,a) => Array.from({length:a-da+1},(_,j)=>(j?"L":"M")+pt(k,da+j)).join("");
+  const area = (da,a) => linea("spesa",da,a) + Array.from({length:a-da+1},(_,j)=>"L"+pt("entrate",a-j)).join("") + "Z";
+  const s = ANNI.indexOf(Y);
+  let g = "";
+  [0,20,40,60].forEach(val=>{ g += `<line x1="${L}" x2="${W-R}" y1="${yv(val)}" y2="${yv(val)}" stroke="#fff3"/><text x="${L-5}" y="${yv(val)+4}" fill="#fff" font-size="10" text-anchor="end" font-family="Space Mono,monospace">${val}</text>`; });
+  [2001,2010,2020,2025].forEach(a=>{ const i = XS.indexOf(a); g += `<text x="${x(i)}" y="${H-5}" fill="#fff" font-size="10" text-anchor="${a===2025?"end":"middle"}" font-family="Space Mono,monospace">${a}</text>`; });
+  g += `<path d="${area(0,n-1)}" fill="#ff5c9a"/><path d="${area(n-1,n)}" fill="#ff5c9a" opacity=".45"/>`;
+  g += `<path d="${linea("entrate",0,n-1)}" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${linea("spesa",0,n-1)}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g += `<path d="${linea("entrate",n-1,n)}" fill="none" stroke="#ffd60a" stroke-width="2.5" stroke-dasharray="4 4"/><path d="${linea("spesa",n-1,n)}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/>`;
+  g += `<circle cx="${x(n)}" cy="${yv(S[n].spesa)}" r="4.5" fill="#4361ff" stroke="#fff" stroke-width="2"/><circle cx="${x(n)}" cy="${yv(S[n].entrate)}" r="4.5" fill="#4361ff" stroke="#ffd60a" stroke-width="2"/>`;
+  g += `<line x1="${x(s)}" x2="${x(s)}" y1="${T}" y2="${H-B}" stroke="#fff" stroke-dasharray="3 3"/><circle cx="${x(s)}" cy="${yv(S[s].spesa)}" r="5.5" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="${x(s)}" cy="${yv(S[s].entrate)}" r="5.5" fill="#ffd60a" stroke="#111" stroke-width="2"/>`;
+  $("chart").innerHTML = g;
+  $("chart").setAttribute("aria-label", `Spesa ed entrate al giorno per residente dal 2001 al 2025, in ${prezzi==="2024"?"euro del 2024":"euro di ogni anno"}. Nel ${Y}: spesa ${eur(S[s].spesa)} €, entrate ${eur(S[s].entrate)} €.`);
+
+  const ora = S[s], prima = s > 0 ? S[s-1] : null;
+  const delta = (a,b,d=2) => { const x = r2(a) - r2(b); const z = d ? Math.round(x*100)/100 : Math.round(a) - Math.round(b); return z > 0 ? `▲ +${eur(z,d)}` : z < 0 ? `▼ −${eur(-z,d)}` : "= uguale"; };
+  const dopo = prima ? ` sul ${Y-1}` : "";
+  const scheda = (nome, a, b, d=2) => `<div><span>${nome}</span><b>${eur(d ? r2(a) : Math.round(a), d)} €</b><i>${prima ? delta(a,b,d) + dopo : "primo anno"}</i></div>`;
+  const manca = o => r2(o.spesa) - r2(o.entrate);
+  $("tiles").innerHTML = scheda("Spesa al giorno", ora.spesa, prima && prima.spesa) + scheda("Entrate al giorno", ora.entrate, prima && prima.entrate) +
+    scheda("Mancano al giorno", manca(ora), prima && manca(prima)) + scheda("Debito a testa", ora.debito, prima && prima.debito, 0);
+  const d = DATI[Y];
+  $("infl").innerHTML = Y < BASE
+    ? `💡 Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono: ${eur(r2(day(tot(d))))} € del ${Y} valgono come ${eur(day(tot(d))*DATI[BASE].ipca/d.ipca)} € del 2024.`
+    : `💡 Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono: per confrontare anni lontani, prova «Euro del 2024».`;
+}
+/* Una riga per voce: piccola linea dal 2001 al 2024, il pallino è l'anno scelto */
+function voci(){
+  const s = ANNI.indexOf(Y);
+  $("mini-nota").textContent = `Euro al giorno a testa${prezzi==="2024" ? ", in euro del 2024" : ""}. Le linee vanno dal 2001 al 2024, il pallino è il ${Y}.`;
+  $("mini").innerHTML = VOCI.map((x,j)=>{
+    const vs = ANNI.map(a=>day(DATI[a].v[j],DATI[a].pop)*k24(DATI[a].ipca)), mx = Math.max(...vs)*1.08;
+    const w = 92, h = 26, px = i => 3 + i*(w-6)/(vs.length-1), py = val => h-3 - (h-6)*val/mx;
+    const dd = vs.map((val,i)=>(i?"L":"M")+px(i).toFixed(1)+","+py(val).toFixed(1)).join("");
+    return `<div><span>${x[0]} ${x[1]}</span><svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${dd}" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/><circle cx="${px(s)}" cy="${py(vs[s])}" r="3.8" fill="#fff" stroke="#111" stroke-width="2"/></svg><em>${eur(vs[s])} €</em></div>`;
+  }).join("");
+}
+
+/* Pannello fonti e calcoli dell'anno scelto: gli stessi numeri delle storie, ma interi e con le formule */
+function infoPanel(){
+  const y = Y, d = D, T = tot(d), entTot = sum(d.ent);
+  const tab = (rows, totName) => `<table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${intero(r[1])}</td></tr>`).join("")}<tr class="tot"><td>${totName}</td><td>${intero(rows.reduce((a,r)=>a+r[1],0))}</td></tr></table>`;
+  const entRighe = ENTRATE.map((n,i)=>[n, d.ent[i]]).filter(r=>r[1] !== 0);
+  const s = SOLO_TOTALI;
+  $("info-body").innerHTML = `
+    <h4>Spesa pubblica ${y}, per voce</h4>
+    <p>Tutto quello che hanno speso Stato, Regioni, Comuni e INPS insieme nel ${y}.</p>
+    ${tab(VOCI.map((x,i)=>[x[0]+" "+x[1], d.v[i]]), "Totale spesa")}
+    <small>Fonte: <u data-w="eurostat">Eurostat</u>, spesa delle amministrazioni pubbliche per funzione (<u data-w="cofog">COFOG</u>), tabella gov_10a_exp. Eurostat pubblica i dati in milioni di euro: gli ultimi sei zeri vengono da lì.</small>
+
+    <h4>Entrate pubbliche ${y}</h4>
+    ${tab(entRighe, "Totale entrate")}
+    <small>Fonte: Eurostat, conti delle amministrazioni pubbliche, tabella gov_10a_main.${y===BASE ? "" : " «Altre piccole entrate» è la differenza tra il totale e le righe sopra, così la somma torna."}</small>
+
+    <h4>Deficit e debito</h4>
+    <div class="f">Spesa − entrate = ${intero(T)} − ${intero(entTot)}<br>= <b>${intero(T-entTot)}</b> di <u data-w="deficit">deficit</u> nel ${y}</div>
+    <div class="f"><u data-w="debito">Debito pubblico</u> a fine ${y}: <b>${intero(d.debito)}</b></div>
+    <small>${y===BASE ? "Fonte del debito: Banca d'Italia, «Finanza pubblica: fabbisogno e debito», dato di fine 2024 rivisto a febbraio 2026." : "Fonte del debito: Eurostat, tabella gov_10dd_edpt1 (debito pubblico calcolato con le regole europee, gli stessi numeri della Banca d'Italia)."}</small>
+
+    <h4>Residenti</h4>
+    <div class="f"><b>${num(d.pop)}</b> persone al 1° gennaio ${y+1}</div>
+    <small>Fonte: <u data-w="istat">ISTAT</u>, popolazione residente al 1° gennaio. Si usa il 1° gennaio dell'anno dopo, cioè le persone che vivevano in Italia alla fine del ${y}.</small>
+
+    <h4>I calcoli delle storie</h4>
+    <p>Ogni cifra «al giorno, a testa» è il totale diviso per i residenti e per 365 giorni.</p>
+    <div class="f">Spesa al giorno a testa<br>= ${intero(T)} ÷ ${num(d.pop)} ÷ 365<br>= <b>${eur(day(T))} €</b></div>
+    <div class="f">Pensioni al giorno a testa<br>= ${intero(d.v[0])} ÷ ${num(d.pop)} ÷ 365<br>= <b>${eur(day(d.v[0]))} €</b></div>
+    <div class="f">Spesa in un anno a testa<br>= ${intero(T)} ÷ ${num(d.pop)}<br>= <b>${eur(T*M/d.pop,0)} €</b></div>
+    <div class="f">Debito a testa<br>= ${intero(d.debito)} ÷ ${num(d.pop)}<br>= <b>${eur(d.debito*M/d.pop,0)} €</b></div>
+    <p>Le 100 monetine sono la parte di ogni voce sul totale della spesa, arrotondata. Nello scontrino ogni riga è arrotondata al centesimo e alcuni centesimi sono sistemati perché la somma torni con il totale.</p>
+
+    <h4>Euro di allora ed euro del 2024</h4>
+    <p>Con l'<u data-w="inflazione">inflazione</u> i prezzi salgono, quindi un euro del 2001 comprava più cose di un euro del 2024. Le storie usano gli euro di ogni anno, quelli scritti nei conti. Nei grafici il bottone «Euro del 2024» li trasforma in euro del 2024, così gli anni si possono confrontare.</p>
+    <div class="f">Euro del 2024 = euro del ${y} × ${eur(DATI[BASE].ipca,1)} ÷ ${eur(d.ipca,1)}${y===BASE ? "" : `<br>Esempio: ${eur(day(T))} € al giorno nel ${y} = <b>${eur(day(T)*DATI[BASE].ipca/d.ipca)} €</b> del 2024`}</div>
+    <small>Fonte: Eurostat, indice dei prezzi al consumo armonizzato (IPCA, media dell'anno, 2015 = 100), tabella prc_hicp_aind.</small>
+
+    <h4>Perché il ${s.anno} ha solo i totali</h4>
+    <p>Eurostat ha già pubblicato quanto hanno speso e incassato in tutto le amministrazioni pubbliche nel ${s.anno}: ${intero(s.spesa)} di spesa e ${intero(s.entrate)} di entrate. La spesa divisa per voce (pensioni, sanità, scuola…) esce più di un anno dopo, a inizio ${s.anno+2}: bisogna raccogliere e controllare i conti di migliaia di enti. Senza quella divisione non si può fare lo scontrino, e qui non si inventano numeri. Per questo il ${s.anno} è solo nel grafico.</p>
+    <small>Residenti per il ${s.anno}: ${num(s.pop)} al 1° gennaio ${s.anno+1} (ISTAT). Debito a fine ${s.anno}: ${intero(s.debito)} (Eurostat).</small>
+
+    <h4>Quale edizione dei dati</h4>
+    <p>Eurostat ogni tanto corregge un po' i numeri degli anni passati. Il 2024 usa i dati di inizio 2026, gli stessi dello <a href="https://marvinbonazzo.github.io/scontrino-stipendio/">Scontrino dello Stipendio</a>; nelle edizioni dopo le entrate del 2024 sono state riviste di meno di 1 euro ogni 1.000. Gli altri anni e il ${s.anno} usano l'ultima edizione. La spesa divisa per voce e le entrate sono in due tabelle aggiornate in momenti diversi: per questo il deficit di un anno può essere diverso di qualche centesimo al giorno da quello ufficiale.</p>
+
+    <h4>Fonti</h4>
+    <ul>
+      <li><a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table" target="_blank" rel="noopener">Eurostat, gov_10a_exp</a>: spesa per funzione</li>
+      <li><a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table" target="_blank" rel="noopener">Eurostat, gov_10a_main</a>: entrate e spese totali</li>
+      <li><a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table" target="_blank" rel="noopener">Eurostat, gov_10dd_edpt1</a>: debito degli anni passati</li>
+      <li><a href="https://www.bancaditalia.it/pubblicazioni/finanza-pubblica/" target="_blank" rel="noopener">Banca d'Italia, Finanza pubblica</a>: debito del 2024</li>
+      <li><a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table" target="_blank" rel="noopener">Eurostat, prc_hicp_aind</a>: indice dei prezzi</li>
+      <li><a href="https://demo.istat.it/" target="_blank" rel="noopener">ISTAT, demografia</a>: residenti</li>
+    </ul>
+    <p>I numeri di tutti gli anni si rifanno da zero con lo script <a href="https://github.com/MarvinBonazzo/scontrino-pubblico/blob/main/scripts/dati_anni.py" target="_blank" rel="noopener">scripts/dati_anni.py</a>, che li scarica da queste fonti.</p>
+    <p>Quanto ci metti tu, partendo dal tuo stipendio, lo vedi sullo <a href="https://marvinbonazzo.github.io/scontrino-stipendio/">Scontrino dello Stipendio</a>.</p>`;
+}
 
 const S = [...document.querySelectorAll(".slide")];
-const bars = document.getElementById("bars");
+const bars = $("bars");
 bars.innerHTML = S.map(()=>"<i><b></b></i>").join("");
 const B = [...bars.children];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -356,8 +630,8 @@ let cur = -1;
 function count(el){
   const n = +el.dataset.n, d = +(el.dataset.d||0);
   if (still){ el.textContent = eur(n,d); return; }
-  const t0 = performance.now(), D = 900;
-  const f = now => { const x = Math.min(1,(now-t0)/D), e = 1-(1-x)**3;
+  const t0 = performance.now(), Dur = 900;
+  const f = now => { const x = Math.min(1,(now-t0)/Dur), e = 1-(1-x)**3;
     el.textContent = eur(n*e,d); if (x<1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
@@ -367,9 +641,19 @@ function go(i){
   S.forEach((s,j)=>s.classList.toggle("on",j===i));
   B.forEach((b,j)=>b.classList.toggle("done",j<=i));
   S[i].querySelectorAll("[data-n]").forEach(count);
-  const rc = document.getElementById("rc");
-  rc.classList.remove("on-in"); if (i===S.length-1){ void rc.offsetWidth; rc.classList.add("on-in"); S[i].scrollTop = 0; }
+  const rc = $("rc");
+  rc.classList.remove("on-in"); if (S[i].id==="scontrino"){ void rc.offsetWidth; rc.classList.add("on-in"); }
+  S[i].scrollTop = 0;
 }
+/* Cambia anno: rifà tutta la storia e riparte dalla schermata scelta (la prima, o la stessa se si scorre tra gli anni) */
+function scegli(y, slide=0){
+  if (!DATI[y]) return;
+  render(y);
+  try { history.replaceState(null, "", y===BASE ? location.pathname + location.search : `#${y}`); } catch { /* in alcune anteprime l'indirizzo non si può cambiare: la storia funziona lo stesso */ }
+  $("pick").hidden = true;
+  cur = -1; go(slide);
+}
+
 /* Parole spiegate: stesso glossario dello Scontrino dello Stipendio, una o due frasi per un ragazzo delle medie.
    Nel testo: <u data-w="chiave">parola</u>. Se aggiungi una parola tecnica nuova, aggiungi qui la sua spiegazione. */
 const GLOSS = {
@@ -380,50 +664,73 @@ const GLOSS = {
   iva: ["IVA", "Imposta sul Valore Aggiunto: una tassa già compresa nel prezzo di quasi tutto quello che si compra. Il negozio la incassa e la gira allo Stato."],
   accise: ["Accise", "Una tassa fissa su ogni litro o chilo di certi prodotti: benzina, gasolio, luce, gas, sigarette, alcolici. Resta uguale anche se il prezzo cambia."],
   irap: ["IRAP", "Una tassa che pagano aziende ed enti sul valore di quello che producono. Serve soprattutto a pagare la sanità delle Regioni."],
-  imu: ["IMU", "La tassa su case, negozi e terreni, che va al Comune. Non si paga sulla casa dove si abita."],
+  imu: ["IMU", "La tassa su case, negozi e terreni, che va al Comune. Oggi non si paga sulla casa dove si abita."],
   ires: ["IRES", "La tassa sui guadagni delle aziende."],
-  assegno: ["Assegno unico", "Soldi che lo Stato dà ogni mese alle famiglie per ogni figlio, di più a chi guadagna meno."],
-  naspi: ["NASpI", "L'assegno mensile che l'INPS paga per un periodo a chi perde il lavoro senza averlo scelto."],
+  assegno: ["Assegno unico", "Soldi che lo Stato dà ogni mese alle famiglie per ogni figlio, di più a chi guadagna meno. C'è dal 2022."],
+  anf: ["Assegni familiari", "Soldi che chi lavorava come dipendente o era in pensione riceveva ogni mese per i figli e gli altri familiari a carico. Dal 2022 per i figli c'è l'assegno unico."],
+  naspi: ["NASpI", "L'assegno mensile che l'INPS paga per un periodo a chi perde il lavoro senza averlo scelto. C'è dal 2015."],
+  disoccupazione: ["Indennità di disoccupazione", "L'assegno che l'INPS paga per un periodo a chi perde il lavoro. Dal 2015 si chiama NASpI."],
   interessi: ["Interessi", "Il prezzo di un prestito: chi riceve soldi in prestito restituisce più di quanto ha avuto. La differenza sono gli interessi."],
   debito: ["Debito pubblico", "Tutti i soldi che lo Stato ha preso in prestito negli anni e non ha ancora restituito. Ogni anno ci si pagano sopra gli interessi."],
   deficit: ["Deficit", "Quando in un anno si spende più di quanto entra. La differenza si prende in prestito, e il debito cresce."],
   btp: ["BTP e BOT", "Titoli di Stato: dei «pagherò» che lo Stato vende per farsi prestare soldi. Chi li compra presta soldi allo Stato e li riavrà indietro con gli interessi."],
   eurostat: ["Eurostat", "L'ufficio statistico dell'Unione europea. Raccoglie i conti di tutti i Paesi con le stesse regole, così si possono confrontare."],
   cofog: ["COFOG", "Il modo, uguale in tutta Europa, di dividere la spesa pubblica in grandi capitoli: sanità, scuola, difesa, pensioni e così via."],
-  istat: ["ISTAT", "L'Istituto nazionale di statistica: conta gli abitanti e prepara i conti pubblici dell'Italia."]
+  istat: ["ISTAT", "L'Istituto nazionale di statistica: conta gli abitanti e prepara i conti pubblici dell'Italia."],
+  inflazione: ["Inflazione", "Quando i prezzi salgono, con gli stessi soldi compri meno cose. Una spesa che nel 2001 costava 10 €, nel 2024 costava circa 16 €. Con «Euro del 2024» i numeri degli anni passati sono trasformati in euro del 2024, così si possono confrontare."],
+  anno2025: ["Perché il 2025 non ha la sua storia", "Eurostat ha già pubblicato quanto si è speso e incassato in tutto nel 2025, ma la spesa divisa per voce (pensioni, sanità, scuola…) esce a inizio 2027, dopo aver controllato i conti di migliaia di enti. Senza quella non si può fare lo scontrino, e qui non si inventano numeri: per ora il 2025 è solo nel grafico."],
+  lira: ["Lira", "La moneta dell'Italia prima dell'euro. Un euro valeva 1.936,27 lire."],
+  rdc: ["Reddito di cittadinanza", "Un aiuto di ogni mese per le famiglie povere, dal 2019 al 2023. Dal 2024 al suo posto c'è l'assegno di inclusione."],
+  quota100: ["Quota 100", "Una regola, dal 2019 al 2021, per andare in pensione prima: bastavano 62 anni di età e 38 anni di contributi."],
+  cassa: ["Cassa integrazione", "Soldi che l'INPS paga a chi lavora quando la sua azienda deve fermarsi per un periodo, al posto di una parte dello stipendio."],
+  pnrr: ["PNRR", "Piano Nazionale di Ripresa e Resilienza: soldi dell'Unione europea, in parte regalati e in parte prestati, per scuole, ospedali, trasporti, internet e altro dopo il Covid."],
+  superbonus: ["Superbonus", "Uno sconto sulle tasse per chi faceva lavori in casa per consumare meno energia o renderla più sicura contro i terremoti. All'inizio valeva più del costo dei lavori: il 110%."]
 };
-const sheet = document.getElementById("sheet");
-document.querySelectorAll("u[data-w]").forEach(u=>{ u.setAttribute("role","button"); u.tabIndex = 0; u.setAttribute("aria-label", `${u.textContent}: cosa vuol dire`); });
-function explain(u){
-  const g = GLOSS[u.dataset.w]; if (!g) return;
-  document.getElementById("sh-t").textContent = g[0]; document.getElementById("sh-p").textContent = g[1];
-  sheet.hidden = false; document.getElementById("sh-ok").focus({preventScroll:true});
+/* Le parole spiegate vengono riscritte a ogni cambio d'anno: le rendo toccabili ogni volta */
+function glossario(){
+  document.querySelectorAll("u[data-w]").forEach(u=>{ u.setAttribute("role","button"); u.tabIndex = 0; u.setAttribute("aria-label", `${u.textContent}: cosa vuol dire`); });
+}
+const sheet = $("sheet");
+function explain(el){
+  const g = GLOSS[el.dataset.w]; if (!g) return;
+  $("sh-t").textContent = g[0]; $("sh-p").textContent = g[1];
+  sheet.hidden = false; $("sh-ok").focus({preventScroll:true});
 }
 const closeSheet = () => { sheet.hidden = true; };
 // In fase di cattura: toccare una parola apre la spiegazione, toccare altrove chiude il cartoncino. In entrambi i casi la storia non avanza
-document.getElementById("ph").addEventListener("click",e=>{
-  const u = e.target.closest("u[data-w]");
+$("ph").addEventListener("click",e=>{
+  const u = e.target.closest("[data-w]");
   if (u){ e.stopPropagation(); e.preventDefault(); explain(u); return; }
   if (!sheet.hidden){ e.stopPropagation(); e.preventDefault(); closeSheet(); }
 }, true);
-document.getElementById("ph").addEventListener("click",e=>{
-  if (e.target.closest("button,a")) return;
+$("ph").addEventListener("click",e=>{
+  const yb = e.target.closest("[data-y]");
+  if (yb){ scegli(+yb.dataset.y, yb.closest("#yrs") ? S.indexOf($("tendenza")) : 0); return; }
+  const m = e.target.closest("[data-m]");
+  if (m){ prezzi = m.dataset.m; document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.m===prezzi)); tendenza(); voci(); glossario(); return; }
+  if (e.target.closest("button,a,.info")) return;
   if (cur===S.length-1 && !e.target.closest(".bars")) return;
   const r = e.currentTarget.getBoundingClientRect();
   go(e.clientX - r.left < r.width*.3 ? cur-1 : cur+1);
 });
-document.getElementById("again").addEventListener("click",()=>go(0));
-const info = document.getElementById("info");
-document.getElementById("info-open").addEventListener("click",()=>{ info.hidden = false; info.scrollTop = 0; document.getElementById("info-x").focus({preventScroll:true}); });
-document.getElementById("info-x").addEventListener("click",()=>{ info.hidden = true; document.getElementById("info-open").focus({preventScroll:true}); });
+$("again").addEventListener("click",()=>go(0));
+const info = $("info"), pick = $("pick");
+$("info-open").addEventListener("click",()=>{ info.hidden = false; info.scrollTop = 0; $("info-x").focus({preventScroll:true}); });
+$("info-x").addEventListener("click",()=>{ info.hidden = true; $("info-open").focus({preventScroll:true}); });
+$("pick-open").addEventListener("click",()=>{ pick.hidden = false; pick.scrollTop = 0; $("pick-x").focus({preventScroll:true}); });
+$("pick-x").addEventListener("click",()=>{ pick.hidden = true; $("pick-open").focus({preventScroll:true}); });
 addEventListener("keydown",e=>{
   if (!sheet.hidden && (e.key==="Escape" || e.key.startsWith("Arrow") || e.key===" ")){ e.preventDefault(); closeSheet(); return; }
   const u = e.target.closest && e.target.closest("u[data-w]");
   if (u && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); explain(u); return; }
-  if (!info.hidden){ if (e.key==="Escape"){ info.hidden = true; document.getElementById("info-open").focus({preventScroll:true}); } return; }
+  if (!pick.hidden){ if (e.key==="Escape"){ pick.hidden = true; $("pick-open").focus({preventScroll:true}); } return; }
+  if (!info.hidden){ if (e.key==="Escape"){ info.hidden = true; $("info-open").focus({preventScroll:true}); } return; }
   if (e.key==="ArrowRight"||e.key===" ") { e.preventDefault(); go(cur+1); }
   if (e.key==="ArrowLeft") go(cur-1);
 });
+/* Un link con #2012 apre direttamente quell'anno */
+const daLink = +location.hash.slice(1);
+render(DATI[daLink] ? daLink : BASE);
 go(0);
 }
 </script>
