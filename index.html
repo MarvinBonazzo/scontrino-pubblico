@@ -270,7 +270,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     </div>
   </section>
 
-  <section class="slide b sc" id="tendenza">
+  <section class="slide b sc extra" id="tendenza">
     <span class="chip">Com'è andata dal 2001</span>
     <h2>Il <span data-f="anno"></span> e gli altri anni</h2>
     <p class="note">Euro al giorno per ogni residente, tutti in euro del 2024: così gli anni si possono confrontare.</p>
@@ -281,13 +281,14 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <div class="infl" id="infl"></div>
   </section>
 
-  <section class="slide l sc" id="fine">
+  <section class="slide l sc extra" id="fine">
     <span class="chip">Le voci anno per anno</span>
     <h2>Come sono cambiate le spese</h2>
     <p class="note" id="mini-nota"></p>
     <div class="mini" id="mini"></div>
     <div class="ends">
       <button class="link" id="pick-open" type="button">📅 Guarda tutti gli anni</button>
+      <button class="link" id="back-rc" type="button">🧾 Torna allo scontrino</button>
     </div>
   </section>
 
@@ -617,12 +618,23 @@ function infoPanel(){
     <p>Quanto ci metti tu, partendo dal tuo stipendio, lo vedi sullo <a href="https://marvinbonazzo.github.io/scontrino-stipendio/">Scontrino dello Stipendio</a>.</p>`;
 }
 
-const S = [...document.querySelectorAll(".slide")];
+/* Due giri di schermate: la storia (fino allo scontrino) e l'andamento dal 2001 (le slide .extra),
+   che si apre solo con il bottone sotto lo scontrino. Le barre in alto contano solo il giro che stai guardando */
+const TUTTE = [...document.querySelectorAll(".slide")];
+const STORIA = TUTTE.filter(x=>!x.classList.contains("extra")), EXTRA = TUTTE.filter(x=>x.classList.contains("extra"));
 const bars = $("bars");
-bars.innerHTML = S.map(()=>"<i><b></b></i>").join("");
-const B = [...bars.children];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let cur = -1;
+let S = STORIA, B = [], cur = -1;
+function mostra(lista, i){
+  S = lista;
+  bars.innerHTML = S.map(()=>"<i><b></b></i>").join("");
+  B = [...bars.children];
+  TUTTE.forEach(x=>x.classList.remove("on"));
+  cur = -1; go(i);
+}
+const allScontrino = () => mostra(STORIA, STORIA.indexOf($("scontrino")));
+/* Indietro: dalla prima schermata dell'andamento si torna allo scontrino */
+const indietro = () => S===EXTRA && cur===0 ? allScontrino() : go(cur-1);
 
 function count(el){
   const n = +el.dataset.n, d = +(el.dataset.d||0);
@@ -648,7 +660,7 @@ function scegli(y){
   render(y);
   try { history.replaceState(null, "", y===BASE ? location.pathname + location.search : `#${y}`); } catch { /* in alcune anteprime l'indirizzo non si può cambiare: la storia funziona lo stesso */ }
   $("pick").hidden = true;
-  cur = -1; go(0);
+  mostra(STORIA, 0);
 }
 
 /* Parole spiegate: stesso glossario dello Scontrino dello Stipendio, una o due frasi per un ragazzo delle medie.
@@ -705,13 +717,14 @@ $("ph").addEventListener("click",e=>{
   const yb = e.target.closest("[data-y]");
   if (yb){ scegli(+yb.dataset.y); return; }
   if (e.target.closest("button,a,.info")) return;
-  /* Sullo scontrino e sull'ultima schermata si scorre e si usano i bottoni: toccare non va avanti */
-  if ((cur===S.length-1 || S[cur].id==="scontrino") && !e.target.closest(".bars")) return;
+  /* Sullo scontrino e sull'ultima schermata dell'andamento si scorre e si usano i bottoni: toccare non va avanti */
+  if (cur===S.length-1 && !e.target.closest(".bars")) return;
   const r = e.currentTarget.getBoundingClientRect();
-  go(e.clientX - r.left < r.width*.3 ? cur-1 : cur+1);
+  e.clientX - r.left < r.width*.3 ? indietro() : go(cur+1);
 });
 $("again").addEventListener("click",()=>go(0));
-$("trend-open").addEventListener("click",()=>go(S.indexOf($("tendenza"))));
+$("trend-open").addEventListener("click",()=>mostra(EXTRA, 0));
+$("back-rc").addEventListener("click",allScontrino);
 const info = $("info"), pick = $("pick");
 $("info-open").addEventListener("click",()=>{ info.hidden = false; info.scrollTop = 0; $("info-x").focus({preventScroll:true}); });
 $("info-x").addEventListener("click",()=>{ info.hidden = true; $("info-open").focus({preventScroll:true}); });
@@ -724,12 +737,12 @@ addEventListener("keydown",e=>{
   if (!pick.hidden){ if (e.key==="Escape"){ pick.hidden = true; $("pick-open").focus({preventScroll:true}); } return; }
   if (!info.hidden){ if (e.key==="Escape"){ info.hidden = true; $("info-open").focus({preventScroll:true}); } return; }
   if (e.key==="ArrowRight"||e.key===" ") { e.preventDefault(); go(cur+1); }
-  if (e.key==="ArrowLeft") go(cur-1);
+  if (e.key==="ArrowLeft") indietro();
 });
 /* Un link con #2012 apre direttamente quell'anno */
 const daLink = +location.hash.slice(1);
 render(DATI[daLink] ? daLink : BASE);
-go(0);
+mostra(STORIA, 0);
 }
 </script>
 </body>
