@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scontrino dello Stato</title>
+<meta name="description" content="Quanto spende lo Stato per te ogni giorno, da dove arrivano i soldi e perché non bastano. Un anno di soldi pubblici in un minuto, anno per anno dal 2001.">
+<meta name="theme-color" content="#ffd60a">
+<link rel="canonical" href="https://marvinbonazzo.github.io/scontrino-pubblico/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ffd60a'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle'%3E🧾%3C/text%3E%3C/svg%3E">
+<!-- Anteprima del link quando lo si manda in chat -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Scontrino dello Stato">
+<meta property="og:description" content="Quanto spende lo Stato per te ogni giorno, da dove arrivano i soldi e perché non bastano. Un anno di soldi pubblici in un minuto, anno per anno dal 2001.">
+<meta property="og:url" content="https://marvinbonazzo.github.io/scontrino-pubblico/">
+<meta property="og:image" content="https://marvinbonazzo.github.io/scontrino-pubblico/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: giocoso e diretto, come le storie di Instagram; mai condiscendente
@@ -684,6 +699,8 @@ function go(i){
   rc.classList.remove("on-in"); if (S[i].id==="scontrino"){ void rc.offsetWidth; rc.classList.add("on-in"); }
   S[i].scrollTop = 0;
   annuncia(S[i]);
+  /* Sul telefono la barra del browser prende il colore della schermata */
+  document.querySelector('meta[name="theme-color"]').content = innerWidth<=480 ? getComputedStyle(S[i]).backgroundColor : "";
   $("prev").setAttribute("aria-disabled", S===STORIA && i===0); $("next").setAttribute("aria-disabled", i===S.length-1);
 }
 /* Cambia anno: rifà tutta la storia e riparte dalla prima schermata */

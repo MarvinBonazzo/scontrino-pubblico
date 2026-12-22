@@ -7,13 +7,14 @@ Progetto gemello dello **Scontrino dello Stipendio** (repo `scontrino-stipendio`
 La parola "Wrapped" non si usa: i due progetti si chiamano Scontrino dello Stato e Scontrino dello Stipendio. Il repo si chiama ancora `scontrino-pubblico` per non rompere i link.
 
 ## File
+- `anteprima.png`: l'immagine che si vede quando si manda il link in chat (1200×630).
 - `index.html`: pagina unica e autosufficiente (HTML + CSS + JS inline). Unica risorsa esterna: Google Fonts (Archivo, Space Mono). Si apre anche con un doppio clic.
 - La vecchia pagina con la scelta dei Comuni (con `comuni-12mesi.json` e `scripts/aggiorna_comuni.py`) è stata tolta il 14 novembre 2026. È recuperabile dalla cronologia di git, commit `c51d039`.
 
 ## Struttura
 - Ogni schermata è un `<section class="slide COLORE">` dentro `<main class="phone">`.
 - Colori di sfondo: `.y` giallo, `.p` rosa, `.b` blu, `.o` arancio, `.l` lilla, `.k` nero (solo scontrino finale).
-- Navigazione: tocco a destra = avanti, tocco nel 30% sinistro = indietro, frecce da tastiera. Le barre in alto si generano da sole contando le slide.
+- Navigazione: tocco a destra = avanti, tocco nel 30% sinistro = indietro, dito che scorre a sinistra o a destra, frecce da tastiera, frecce ai lati del telefono sul computer (`#nav`). Le schermate non attive sono `visibility:hidden`, e con un pannello aperto quello che sta sotto è `inert` (`fermaSotto()`). `annuncia()` legge la schermata a chi usa un lettore di schermo. Le barre in alto si generano da sole contando le slide.
 - Le storie sono uguali per tutti gli anni: i numeri non sono scritti nell'HTML ma messi da `render(anno)`. Nel testo `<span data-f="chiave">` riceve una cifra o una frase dall'oggetto `F`, `<span data-k="chiave" data-d="2">` un numero gigante animato, e le barre `<div class="cmp" id="cmp-…">` si costruiscono con `barre()`.
 - Dati di ogni anno nel blocco `DATI` (tra `DATI-INIZIO` e `DATI-FINE`), generato da `scripts/dati_anni.py`: residenti, 13 voci di spesa `v` (stesso ordine di `VOCI`), 11 entrate `ent` (stesso ordine di `ENTRATE`), debito, sottovoci di sanità `san` e sussidi `sus`, ricerca di base `ric`, università `uni`, indice dei prezzi `ipca`. `SOLO_TOTALI` ha il 2025, solo spesa ed entrate totali.
 - Dopo lo scontrino, con il bottone "Guarda l'andamento dal 2001": `#tendenza` (grafico 2001-2025, confronto con l'anno prima, "cosa è successo", spiegazione dell'inflazione con il calcolo) e `#fine` (una linea per voce e il bottone "Guarda tutti gli anni", che apre `#pick`). Un link con `#2012` apre quell'anno.
