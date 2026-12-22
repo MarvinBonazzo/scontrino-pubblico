@@ -693,6 +693,8 @@ function go(i){
   i = Math.max(0,Math.min(S.length-1,i)); if (i===cur) return;
   cur = i;
   S.forEach((s,j)=>s.classList.toggle("on",j===i));
+  const fuoco = document.activeElement;   // un bottone della schermata appena lasciata non deve ricevere ancora i tasti
+  if (fuoco && fuoco.closest(".slide:not(.on)")) fuoco.blur();
   B.forEach((b,j)=>b.classList.toggle("done",j<=i));
   S[i].querySelectorAll("[data-n]").forEach(count);
   const rc = $("rc");
