@@ -15,9 +15,9 @@
 :root{color-scheme:light dark;--out:light-dark(#e9e6df,#0d0d0f);--ink:#111}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--out);font:500 17px/1.45 Archivo,system-ui,sans-serif;color:var(--ink);overflow:hidden;height:100dvh;display:grid;place-items:center}
-.phone{position:relative;width:min(440px,100vw);height:min(880px,100dvh);overflow:hidden;border-radius:clamp(0px,(100vw - 480px)*999,28px);box-shadow:0 30px 80px #0005}
-.bars{position:absolute;z-index:5;top:12px;left:12px;right:12px;display:flex;gap:4px}
+body{background:var(--out);font:500 17px/1.45 Archivo,system-ui,sans-serif;color:var(--ink);overflow:hidden;overscroll-behavior:none;height:100dvh;display:grid;place-items:center}
+.phone{touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:#0000;position:relative;width:min(440px,100vw);height:min(880px,100dvh);overflow:hidden;border-radius:clamp(0px,(100vw - 480px)*999,28px);box-shadow:0 30px 80px #0005}
+.bars{position:absolute;z-index:5;top:0;left:0;right:0;padding:12px 12px 14px;display:flex;gap:4px}
 .bars i{flex:1;height:4px;border-radius:2px;background:#1113}
 .bars i b{display:block;height:100%;width:0;border-radius:2px;background:#111;transition:width .3s}
 .bars i.done b{width:100%}
@@ -33,7 +33,7 @@ h2{font-size:clamp(28px,8vw,36px)}
 p{max-width:34ch;text-wrap:pretty}
 .sticker{font-size:88px;line-height:1;display:inline-block;transform:rotate(-8deg);filter:drop-shadow(4px 6px 0 #0002)}
 .chip{align-self:flex-start;background:#111;color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
-.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;opacity:.85}
+.hint{position:absolute;bottom:22px;left:0;right:0;padding:0 24px;text-align:center;font-size:14px;font-weight:700;opacity:.85}
 .y{background:#ffd60a}.p{background:#ff5c9a}.b{background:#4361ff;--ink:#fff;color:#fff}.o{background:#ff7a1a}.l{background:#b9a3ff}.k{background:#111;color:#fff}
 .b .chip,.k .chip{background:#fff;color:#111}
 .waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%;max-width:300px}
@@ -132,11 +132,19 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .years button.off{background:transparent;border-style:dashed}
 .years button:focus-visible{outline:3px solid #4361ff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Frecce ai lati del telefono quando c'è spazio (computer, tablet). Sul telefono si tocca o si scorre col dito:
+   le frecce restano per chi usa la tastiera o un lettore di schermo e compaiono solo quando ci si arriva con Tab */
+.nav button{position:fixed;z-index:40;top:calc(50% - 26px);width:52px;height:52px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:#111;background:light-dark(#111,#fff);color:#fff;color:light-dark(#fff,#111);font:700 22px/1 Archivo,sans-serif;cursor:pointer;transition:transform .15s,opacity .2s}
+#prev{left:calc(50% - 296px)}#next{right:calc(50% - 296px)}
+.nav button:hover{transform:scale(1.08)}.nav button:active{transform:scale(.94)}
+.nav button:focus-visible{outline:3px solid #4361ff;outline-offset:3px}
+.nav button[aria-disabled=true]{opacity:.25;cursor:default;transform:none}
+@media (max-width:640px){.nav button{top:auto;bottom:16px}#prev{left:16px}#next{right:16px}.nav button:not(:focus-visible){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Schermi bassi (telefono girato, telefoni piccoli): la schermata scorre e il suggerimento va in fondo al testo */
 @media (max-height:600px){.slide{padding-top:44px;padding-bottom:28px}.hint{position:static}}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@media (prefers-reduced-motion:reduce){.slide,.slide.on,.waffle span,.bars b,.cmp div i b{transition:none}.receipt.on-in{animation:none}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on,.nav button,.waffle span,.bars b,.cmp div i b{transition:none}.receipt.on-in{animation:none}}
 </style>
 </head>
 <body>
@@ -148,7 +156,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <h1>Scontrino dello Stato</h1>
     <p>Un anno di soldi pubblici, raccontato in un minuto: quanto ha speso lo Stato per te, da dove arrivano i soldi e perché non bastano.</p>
     <p class="tip">👆 Le parole <u>sottolineate</u> si possono toccare: ti spiegano cosa vogliono dire.</p>
-    <div class="hint">Tocca per andare avanti →</div>
+    <div class="hint">Tocca a destra per andare avanti, a sinistra per tornare indietro</div>
   </section>
 
   <section class="slide p">
@@ -315,6 +323,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <button type="button" id="sh-ok">Ho capito</button>
   </div>
 </main>
+<nav class="nav" id="nav" aria-label="Cambia schermata"><button type="button" id="prev" aria-label="Schermata precedente">←</button><button type="button" id="next" aria-label="Schermata successiva">→</button></nav>
 <p class="sr" id="voce" aria-live="polite"></p>
 
 <script>
@@ -662,7 +671,7 @@ function annuncia(s){
 /* Con un pannello o un cartoncino aperto, quello che sta sotto è fermo anche per Tab e lettori di schermo */
 function fermaSotto(){
   const pannelli = [...document.querySelectorAll(".info")], aperto = pannelli.some(p=>!p.hidden), carta = !$("sheet").hidden;
-  TUTTE.forEach(s=>s.inert = aperto || carta);
+  TUTTE.concat($("nav")).forEach(s=>s.inert = aperto || carta);
   pannelli.forEach(p=>p.inert = carta);
 }
 function go(i){
@@ -675,6 +684,7 @@ function go(i){
   rc.classList.remove("on-in"); if (S[i].id==="scontrino"){ void rc.offsetWidth; rc.classList.add("on-in"); }
   S[i].scrollTop = 0;
   annuncia(S[i]);
+  $("prev").setAttribute("aria-disabled", S===STORIA && i===0); $("next").setAttribute("aria-disabled", i===S.length-1);
 }
 /* Cambia anno: rifà tutta la storia e riparte dalla prima schermata */
 function scegli(y){
@@ -751,6 +761,21 @@ $("ph").addEventListener("click",e=>{
   const r = e.currentTarget.getBoundingClientRect();
   e.clientX - r.left < r.width*.3 ? indietro() : go(cur+1);
 });
+/* Scorrere col dito a sinistra o a destra vale come toccare: è il gesto che viene naturale con le storie */
+let dito = null;
+$("ph").addEventListener("touchstart",e=>{
+  const t = e.changedTouches[0];
+  dito = e.touches.length===1 && sheet.hidden && !e.target.closest(".info,.sheet,input") ? [t.clientX,t.clientY] : null;
+},{passive:true});
+$("ph").addEventListener("touchend",e=>{
+  if (!dito) return;
+  const t = e.changedTouches[0], dx = t.clientX-dito[0], dy = t.clientY-dito[1]; dito = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5) dx < 0 ? go(cur+1) : indietro();
+},{passive:true});
+$("prev").addEventListener("click",()=>indietro());
+$("next").addEventListener("click",()=>go(cur+1));
+/* Due clic veloci per andare avanti non devono evidenziare una parola */
+$("ph").addEventListener("mousedown",e=>{ if (e.detail>1 && !e.target.closest("input,.info,.receipt,.sheet")) e.preventDefault(); });
 $("again").addEventListener("click",()=>go(0));
 $("trend-open").addEventListener("click",()=>mostra(EXTRA, 0));
 $("back-rc").addEventListener("click",allScontrino);
@@ -772,6 +797,7 @@ addEventListener("keydown",e=>{
   if (!info.hidden){ if (e.key==="Escape") chiudi(info, $("info-open")); return; }
   if (e.key==="ArrowRight"||e.key===" ") { e.preventDefault(); go(cur+1); }
   if (e.key==="ArrowLeft") indietro();
+  if (e.key==="ArrowDown"||e.key==="ArrowUp") S[cur].scrollBy({top:e.key==="ArrowDown"?90:-90});
 });
 /* Un link con #2012 apre direttamente quell'anno */
 const daLink = +location.hash.slice(1);
