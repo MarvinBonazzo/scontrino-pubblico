@@ -21,8 +21,9 @@ body{background:var(--out);font:500 17px/1.45 Archivo,system-ui,sans-serif;color
 .bars i{flex:1;height:4px;border-radius:2px;background:#1113}
 .bars i b{display:block;height:100%;width:0;border-radius:2px;background:#111;transition:width .3s}
 .bars i.done b{width:100%}
-.slide{position:absolute;inset:0;padding:64px 28px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .35s,transform .35s}
-.slide.on{opacity:1;pointer-events:auto;transform:none}
+/* Le schermate non attive sono visibility:hidden, non solo trasparenti: così Tab e lettori di schermo non ci entrano */
+.slide{position:absolute;inset:0;padding:64px 28px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
 h1,h2{font-weight:900;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(40px,11vw,52px)}
 h2{font-size:clamp(28px,8vw,36px)}
@@ -31,7 +32,7 @@ h2{font-size:clamp(28px,8vw,36px)}
 p{max-width:34ch;text-wrap:pretty}
 .sticker{font-size:88px;line-height:1;display:inline-block;transform:rotate(-8deg);filter:drop-shadow(4px 6px 0 #0002)}
 .chip{align-self:flex-start;background:#111;color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
-.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;opacity:.6}
+.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;opacity:.85}
 .y{background:#ffd60a}.p{background:#ff5c9a}.b{background:#4361ff;--ink:#fff;color:#fff}.o{background:#ff7a1a}.l{background:#b9a3ff}.k{background:#111;color:#fff}
 .b .chip,.k .chip{background:#fff;color:#111}
 .waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%;max-width:300px}
@@ -66,7 +67,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cmp div i b{display:block;height:100%;border-radius:7px;background:currentColor;width:0;transition:width .7s .15s}
 .on .cmp div i b{width:var(--w)}
 .cmp em{font-style:normal;white-space:nowrap}
-.note{font-size:14px;opacity:.75}
+.note{font-size:14px;opacity:.85}
+.b .note{opacity:1}
 a.link{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:700 16px Archivo,sans-serif;min-height:48px;padding:10px 22px;line-height:1.25;border-radius:99px;background:#fff;color:#111;align-self:center;margin-top:10px}
 .tip{font-size:14px;font-weight:700}
 u{text-decoration:underline dotted 2px;text-underline-offset:3px}
@@ -129,13 +131,14 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .years button[aria-current=true]{background:#111;color:#fff}
 .years button.off{background:transparent;border-style:dashed}
 .years button:focus-visible{outline:3px solid #4361ff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@media (prefers-reduced-motion:reduce){.slide,.waffle span,.bars b,.cmp div i b{transition:none}.receipt .on-in{animation:none}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on,.waffle span,.bars b,.cmp div i b{transition:none}.receipt .on-in{animation:none}}
 </style>
 </head>
 <body>
-<main class="phone" id="ph" aria-live="polite">
+<main class="phone" id="ph">
   <div class="bars" id="bars"></div>
 
   <section class="slide y">
@@ -310,6 +313,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <button type="button" id="sh-ok">Ho capito</button>
   </div>
 </main>
+<p class="sr" id="voce" aria-live="polite"></p>
 
 <script>
 {
@@ -644,6 +648,21 @@ function count(el){
     el.textContent = eur(n*e,d); if (x<1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
+/* Per chi usa un lettore di schermo: a ogni cambio legge la schermata una volta sola, con i numeri già finali e non mentre contano */
+function annuncia(s){
+  const testi = [...s.querySelectorAll("h1,h2,h3,.big,p")].map(e=>{
+    const c = e.cloneNode(true);
+    c.querySelectorAll("[data-n]").forEach(n=>n.textContent = eur(+n.dataset.n, +(n.dataset.d||0)));
+    return c.textContent.replace(/\s+/g," ").trim();
+  });
+  $("voce").textContent = `Schermata ${cur+1} di ${S.length}. ${testi.join(" ")}`;
+}
+/* Con un pannello o un cartoncino aperto, quello che sta sotto è fermo anche per Tab e lettori di schermo */
+function fermaSotto(){
+  const pannelli = [...document.querySelectorAll(".info")], aperto = pannelli.some(p=>!p.hidden), carta = !$("sheet").hidden;
+  TUTTE.forEach(s=>s.inert = aperto || carta);
+  pannelli.forEach(p=>p.inert = carta);
+}
 function go(i){
   i = Math.max(0,Math.min(S.length-1,i)); if (i===cur) return;
   cur = i;
@@ -653,13 +672,14 @@ function go(i){
   const rc = $("rc");
   rc.classList.remove("on-in"); if (S[i].id==="scontrino"){ void rc.offsetWidth; rc.classList.add("on-in"); }
   S[i].scrollTop = 0;
+  annuncia(S[i]);
 }
 /* Cambia anno: rifà tutta la storia e riparte dalla prima schermata */
 function scegli(y){
   if (!DATI[y]) return;
   render(y);
   try { history.replaceState(null, "", y===BASE ? location.pathname + location.search : `#${y}`); } catch { /* in alcune anteprime l'indirizzo non si può cambiare: la storia funziona lo stesso */ }
-  $("pick").hidden = true;
+  $("pick").hidden = true; fermaSotto();
   mostra(STORIA, 0);
 }
 
@@ -701,12 +721,19 @@ function glossario(){
   document.querySelectorAll("u[data-w]").forEach(u=>{ u.setAttribute("role","button"); u.tabIndex = 0; u.setAttribute("aria-label", `${u.textContent}: cosa vuol dire`); });
 }
 const sheet = $("sheet");
+let lastWord = null;
 function explain(el){
   const g = GLOSS[el.dataset.w]; if (!g) return;
   $("sh-t").textContent = g[0]; $("sh-p").textContent = g[1];
-  sheet.hidden = false; $("sh-ok").focus({preventScroll:true});
+  lastWord = el;
+  sheet.hidden = false; fermaSotto(); $("sh-ok").focus({preventScroll:true});
 }
-const closeSheet = () => { sheet.hidden = true; };
+/* Chiuso il cartoncino si torna sulla parola da cui si era partiti */
+function closeSheet(){
+  if (sheet.hidden) return;
+  sheet.hidden = true; fermaSotto();
+  if (lastWord) lastWord.focus({preventScroll:true});
+}
 // In fase di cattura: toccare una parola apre la spiegazione, toccare altrove chiude il cartoncino. In entrambi i casi la storia non avanza
 $("ph").addEventListener("click",e=>{
   const u = e.target.closest("[data-w]");
@@ -726,16 +753,21 @@ $("again").addEventListener("click",()=>go(0));
 $("trend-open").addEventListener("click",()=>mostra(EXTRA, 0));
 $("back-rc").addEventListener("click",allScontrino);
 const info = $("info"), pick = $("pick");
-$("info-open").addEventListener("click",()=>{ info.hidden = false; info.scrollTop = 0; $("info-x").focus({preventScroll:true}); });
-$("info-x").addEventListener("click",()=>{ info.hidden = true; $("info-open").focus({preventScroll:true}); });
-$("pick-open").addEventListener("click",()=>{ pick.hidden = false; pick.scrollTop = 0; $("pick-x").focus({preventScroll:true}); });
-$("pick-x").addEventListener("click",()=>{ pick.hidden = true; $("pick-open").focus({preventScroll:true}); });
+const apri = (p,x) => { p.hidden = false; p.scrollTop = 0; fermaSotto(); x.focus({preventScroll:true}); };
+const chiudi = (p,da) => { p.hidden = true; fermaSotto(); da.focus({preventScroll:true}); };
+$("info-open").addEventListener("click",()=>apri(info, $("info-x")));
+$("info-x").addEventListener("click",()=>chiudi(info, $("info-open")));
+$("pick-open").addEventListener("click",()=>apri(pick, $("pick-x")));
+$("pick-x").addEventListener("click",()=>chiudi(pick, $("pick-open")));
 addEventListener("keydown",e=>{
+  /* Barra spaziatrice o Invio su un bottone lo premono, come ovunque */
+  const bottone = (e.key===" " || e.key==="Enter") && e.target.closest && e.target.closest("button,a");
+  if (bottone) return;
   if (!sheet.hidden && (e.key==="Escape" || e.key.startsWith("Arrow") || e.key===" ")){ e.preventDefault(); closeSheet(); return; }
   const u = e.target.closest && e.target.closest("u[data-w]");
   if (u && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); explain(u); return; }
-  if (!pick.hidden){ if (e.key==="Escape"){ pick.hidden = true; $("pick-open").focus({preventScroll:true}); } return; }
-  if (!info.hidden){ if (e.key==="Escape"){ info.hidden = true; $("info-open").focus({preventScroll:true}); } return; }
+  if (!pick.hidden){ if (e.key==="Escape") chiudi(pick, $("pick-open")); return; }
+  if (!info.hidden){ if (e.key==="Escape") chiudi(info, $("info-open")); return; }
   if (e.key==="ArrowRight"||e.key===" ") { e.preventDefault(); go(cur+1); }
   if (e.key==="ArrowLeft") indietro();
 });
