@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scontrino dello Stato</title>
+<meta name="description" content="Quanto spende lo Stato per te ogni giorno, da dove arrivano i soldi e perché non bastano. Un anno di soldi pubblici in un minuto, anno per anno dal 2001.">
+<meta name="theme-color" content="#ffd60a">
+<link rel="canonical" href="https://marvinbonazzo.github.io/scontrino-pubblico/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ffd60a'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle'%3E🧾%3C/text%3E%3C/svg%3E">
+<!-- Anteprima del link quando lo si manda in chat -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Scontrino dello Stato">
+<meta property="og:description" content="Quanto spende lo Stato per te ogni giorno, da dove arrivano i soldi e perché non bastano. Un anno di soldi pubblici in un minuto, anno per anno dal 2001.">
+<meta property="og:url" content="https://marvinbonazzo.github.io/scontrino-pubblico/">
+<meta property="og:image" content="https://marvinbonazzo.github.io/scontrino-pubblico/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: giocoso e diretto, come le storie di Instagram; mai condiscendente
@@ -15,14 +30,16 @@
 :root{color-scheme:light dark;--out:light-dark(#e9e6df,#0d0d0f);--ink:#111}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--out);font:500 17px/1.45 Archivo,system-ui,sans-serif;color:var(--ink);overflow:hidden;height:100dvh;display:grid;place-items:center}
-.phone{position:relative;width:min(440px,100vw);height:min(880px,100dvh);overflow:hidden;border-radius:clamp(0px,(100vw - 480px)*999,28px);box-shadow:0 30px 80px #0005}
-.bars{position:absolute;z-index:5;top:12px;left:12px;right:12px;display:flex;gap:4px}
+body{background:var(--out);font:500 17px/1.45 Archivo,system-ui,sans-serif;color:var(--ink);overflow:hidden;overscroll-behavior:none;height:100dvh;display:grid;place-items:center}
+.phone{touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:#0000;position:relative;width:min(440px,100vw);height:min(880px,100dvh);overflow:hidden;border-radius:clamp(0px,(100vw - 480px)*999,28px);box-shadow:0 30px 80px #0005}
+.bars{position:absolute;z-index:5;top:0;left:0;right:0;padding:12px 12px 14px;display:flex;gap:4px}
 .bars i{flex:1;height:4px;border-radius:2px;background:#1113}
 .bars i b{display:block;height:100%;width:0;border-radius:2px;background:#111;transition:width .3s}
 .bars i.done b{width:100%}
-.slide{position:absolute;inset:0;padding:64px 28px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .35s,transform .35s}
-.slide.on{opacity:1;pointer-events:auto;transform:none}
+/* Le schermate non attive sono visibility:hidden, non solo trasparenti: così Tab e lettori di schermo non ci entrano */
+.slide{position:absolute;inset:0;padding:64px 28px 40px;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;gap:18px;overflow:hidden auto;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.slide>*{flex-shrink:0}
 h1,h2{font-weight:900;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(40px,11vw,52px)}
 h2{font-size:clamp(28px,8vw,36px)}
@@ -31,7 +48,7 @@ h2{font-size:clamp(28px,8vw,36px)}
 p{max-width:34ch;text-wrap:pretty}
 .sticker{font-size:88px;line-height:1;display:inline-block;transform:rotate(-8deg);filter:drop-shadow(4px 6px 0 #0002)}
 .chip{align-self:flex-start;background:#111;color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
-.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;opacity:.6}
+.hint{position:absolute;bottom:22px;left:0;right:0;padding:0 24px;text-align:center;font-size:14px;font-weight:700;opacity:.85}
 .y{background:#ffd60a}.p{background:#ff5c9a}.b{background:#4361ff;--ink:#fff;color:#fff}.o{background:#ff7a1a}.l{background:#b9a3ff}.k{background:#111;color:#fff}
 .b .chip,.k .chip{background:#fff;color:#111}
 .waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%;max-width:300px}
@@ -42,10 +59,10 @@ p{max-width:34ch;text-wrap:pretty}
 .flow{display:grid;gap:10px;width:100%}
 .flow div{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;border-bottom:2px solid #1112;padding-bottom:8px}
 .flow b{font-size:28px;font-weight:900;white-space:nowrap}
-.k{justify-content:flex-start;overflow-y:auto;padding-top:56px}
+.k{justify-content:flex-start;padding-top:56px}
 .receipt{background:#fbfaf6;color:#222;font:400 14px/1.5 "Space Mono",monospace;padding:22px 18px 28px;position:relative;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
-.receipt .on-in{animation:print .5s both}
+.receipt.on-in{animation:print .6s both}
 .receipt h3{text-align:center;font-size:16px;font-weight:700}
 .receipt .c{text-align:center}
 /* Puntini tra nome e cifra disegnati come sfondo sull'ultima riga: i nomi lunghi vanno a capo invece di finire sotto la cifra */
@@ -66,7 +83,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cmp div i b{display:block;height:100%;border-radius:7px;background:currentColor;width:0;transition:width .7s .15s}
 .on .cmp div i b{width:var(--w)}
 .cmp em{font-style:normal;white-space:nowrap}
-.note{font-size:14px;opacity:.75}
+.note{font-size:14px;opacity:.85}
+.b .note{opacity:1}
 a.link{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:700 16px Archivo,sans-serif;min-height:48px;padding:10px 22px;line-height:1.25;border-radius:99px;background:#fff;color:#111;align-self:center;margin-top:10px}
 .tip{font-size:14px;font-weight:700}
 u{text-decoration:underline dotted 2px;text-underline-offset:3px}
@@ -100,8 +118,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .info a{color:#3048d6}
 .info .x{margin:0;flex:none;width:40px;min-height:40px;padding:0;border:0;border-radius:99px;background:#111;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
 /* Altri anni: schermate che scorrono, scelta dell'anno, grafico della tendenza */
-.sc{justify-content:flex-start;overflow-y:auto;padding-top:56px}
-.sc>*,.k>*{flex-shrink:0}
+.sc{justify-content:flex-start;padding-top:56px}
 .infl{background:#fff2;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
 .infl p{max-width:none;margin:0 0 6px}
 .infl .f{font:400 12.5px/1.5 "Space Mono",monospace;background:#0003;border-radius:8px;padding:7px 9px;margin:6px 0 0}
@@ -129,13 +146,24 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .years button[aria-current=true]{background:#111;color:#fff}
 .years button.off{background:transparent;border-style:dashed}
 .years button:focus-visible{outline:3px solid #4361ff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Frecce ai lati del telefono quando c'è spazio (computer, tablet). Sul telefono si tocca o si scorre col dito:
+   le frecce restano per chi usa la tastiera o un lettore di schermo e compaiono solo quando ci si arriva con Tab */
+.nav button{position:fixed;z-index:40;top:calc(50% - 26px);width:52px;height:52px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:#111;background:light-dark(#111,#fff);color:#fff;color:light-dark(#fff,#111);font:700 22px/1 Archivo,sans-serif;cursor:pointer;transition:transform .15s,opacity .2s}
+#prev{left:calc(50% - 296px)}#next{right:calc(50% - 296px)}
+.nav button:hover{transform:scale(1.08)}.nav button:active{transform:scale(.94)}
+.nav button:focus-visible{outline:3px solid #4361ff;outline-offset:3px}
+.nav button[aria-disabled=true]{opacity:.25;cursor:default;transform:none}
+@media (max-width:640px){.nav button{top:auto;bottom:16px}#prev{left:16px}#next{right:16px}.nav button:not(:focus-visible){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Schermi bassi (telefono girato, telefoni piccoli): la schermata scorre e il suggerimento va in fondo al testo */
+@media (max-height:600px){.slide{padding-top:44px;padding-bottom:28px}.hint{position:static}}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@media (prefers-reduced-motion:reduce){.slide,.waffle span,.bars b,.cmp div i b{transition:none}.receipt .on-in{animation:none}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on,.nav button,.waffle span,.bars b,.cmp div i b{transition:none}.receipt.on-in{animation:none}}
 </style>
 </head>
 <body>
-<main class="phone" id="ph" aria-live="polite">
+<main class="phone" id="ph">
   <div class="bars" id="bars"></div>
 
   <section class="slide y">
@@ -143,7 +171,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <h1>Scontrino dello Stato</h1>
     <p>Un anno di soldi pubblici, raccontato in un minuto: quanto ha speso lo Stato per te, da dove arrivano i soldi e perché non bastano.</p>
     <p class="tip">👆 Le parole <u>sottolineate</u> si possono toccare: ti spiegano cosa vogliono dire.</p>
-    <div class="hint">Tocca per andare avanti →</div>
+    <div class="hint">Tocca a destra per andare avanti, a sinistra per tornare indietro</div>
   </section>
 
   <section class="slide p">
@@ -310,6 +338,8 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
     <button type="button" id="sh-ok">Ho capito</button>
   </div>
 </main>
+<nav class="nav" id="nav" aria-label="Cambia schermata"><button type="button" id="prev" aria-label="Schermata precedente">←</button><button type="button" id="next" aria-label="Schermata successiva">→</button></nav>
+<p class="sr" id="voce" aria-live="polite"></p>
 
 <script>
 {
@@ -644,22 +674,43 @@ function count(el){
     el.textContent = eur(n*e,d); if (x<1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
+/* Per chi usa un lettore di schermo: a ogni cambio legge la schermata una volta sola, con i numeri già finali e non mentre contano */
+function annuncia(s){
+  const testi = [...s.querySelectorAll("h1,h2,h3,.big,p")].map(e=>{
+    const c = e.cloneNode(true);
+    c.querySelectorAll("[data-n]").forEach(n=>n.textContent = eur(+n.dataset.n, +(n.dataset.d||0)));
+    return c.textContent.replace(/\s+/g," ").trim();
+  });
+  $("voce").textContent = `Schermata ${cur+1} di ${S.length}. ${testi.join(" ")}`;
+}
+/* Con un pannello o un cartoncino aperto, quello che sta sotto è fermo anche per Tab e lettori di schermo */
+function fermaSotto(){
+  const pannelli = [...document.querySelectorAll(".info")], aperto = pannelli.some(p=>!p.hidden), carta = !$("sheet").hidden;
+  TUTTE.concat($("nav")).forEach(s=>s.inert = aperto || carta);
+  pannelli.forEach(p=>p.inert = carta);
+}
 function go(i){
   i = Math.max(0,Math.min(S.length-1,i)); if (i===cur) return;
   cur = i;
   S.forEach((s,j)=>s.classList.toggle("on",j===i));
+  const fuoco = document.activeElement;   // un bottone della schermata appena lasciata non deve ricevere ancora i tasti
+  if (fuoco && fuoco.closest(".slide:not(.on)")) fuoco.blur();
   B.forEach((b,j)=>b.classList.toggle("done",j<=i));
   S[i].querySelectorAll("[data-n]").forEach(count);
   const rc = $("rc");
   rc.classList.remove("on-in"); if (S[i].id==="scontrino"){ void rc.offsetWidth; rc.classList.add("on-in"); }
   S[i].scrollTop = 0;
+  annuncia(S[i]);
+  /* Sul telefono la barra del browser prende il colore della schermata */
+  document.querySelector('meta[name="theme-color"]').content = innerWidth<=480 ? getComputedStyle(S[i]).backgroundColor : "";
+  $("prev").setAttribute("aria-disabled", S===STORIA && i===0); $("next").setAttribute("aria-disabled", i===S.length-1);
 }
 /* Cambia anno: rifà tutta la storia e riparte dalla prima schermata */
 function scegli(y){
   if (!DATI[y]) return;
   render(y);
   try { history.replaceState(null, "", y===BASE ? location.pathname + location.search : `#${y}`); } catch { /* in alcune anteprime l'indirizzo non si può cambiare: la storia funziona lo stesso */ }
-  $("pick").hidden = true;
+  $("pick").hidden = true; fermaSotto();
   mostra(STORIA, 0);
 }
 
@@ -701,12 +752,19 @@ function glossario(){
   document.querySelectorAll("u[data-w]").forEach(u=>{ u.setAttribute("role","button"); u.tabIndex = 0; u.setAttribute("aria-label", `${u.textContent}: cosa vuol dire`); });
 }
 const sheet = $("sheet");
+let lastWord = null;
 function explain(el){
   const g = GLOSS[el.dataset.w]; if (!g) return;
   $("sh-t").textContent = g[0]; $("sh-p").textContent = g[1];
-  sheet.hidden = false; $("sh-ok").focus({preventScroll:true});
+  lastWord = el;
+  sheet.hidden = false; fermaSotto(); $("sh-ok").focus({preventScroll:true});
 }
-const closeSheet = () => { sheet.hidden = true; };
+/* Chiuso il cartoncino si torna sulla parola da cui si era partiti */
+function closeSheet(){
+  if (sheet.hidden) return;
+  sheet.hidden = true; fermaSotto();
+  if (lastWord) lastWord.focus({preventScroll:true});
+}
 // In fase di cattura: toccare una parola apre la spiegazione, toccare altrove chiude il cartoncino. In entrambi i casi la storia non avanza
 $("ph").addEventListener("click",e=>{
   const u = e.target.closest("[data-w]");
@@ -722,22 +780,43 @@ $("ph").addEventListener("click",e=>{
   const r = e.currentTarget.getBoundingClientRect();
   e.clientX - r.left < r.width*.3 ? indietro() : go(cur+1);
 });
+/* Scorrere col dito a sinistra o a destra vale come toccare: è il gesto che viene naturale con le storie */
+let dito = null;
+$("ph").addEventListener("touchstart",e=>{
+  const t = e.changedTouches[0];
+  dito = e.touches.length===1 && sheet.hidden && !e.target.closest(".info,.sheet,input") ? [t.clientX,t.clientY] : null;
+},{passive:true});
+$("ph").addEventListener("touchend",e=>{
+  if (!dito) return;
+  const t = e.changedTouches[0], dx = t.clientX-dito[0], dy = t.clientY-dito[1]; dito = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5) dx < 0 ? go(cur+1) : indietro();
+},{passive:true});
+$("prev").addEventListener("click",()=>indietro());
+$("next").addEventListener("click",()=>go(cur+1));
+/* Due clic veloci per andare avanti non devono evidenziare una parola */
+$("ph").addEventListener("mousedown",e=>{ if (e.detail>1 && !e.target.closest("input,.info,.receipt,.sheet")) e.preventDefault(); });
 $("again").addEventListener("click",()=>go(0));
 $("trend-open").addEventListener("click",()=>mostra(EXTRA, 0));
 $("back-rc").addEventListener("click",allScontrino);
 const info = $("info"), pick = $("pick");
-$("info-open").addEventListener("click",()=>{ info.hidden = false; info.scrollTop = 0; $("info-x").focus({preventScroll:true}); });
-$("info-x").addEventListener("click",()=>{ info.hidden = true; $("info-open").focus({preventScroll:true}); });
-$("pick-open").addEventListener("click",()=>{ pick.hidden = false; pick.scrollTop = 0; $("pick-x").focus({preventScroll:true}); });
-$("pick-x").addEventListener("click",()=>{ pick.hidden = true; $("pick-open").focus({preventScroll:true}); });
+const apri = (p,x) => { p.hidden = false; p.scrollTop = 0; fermaSotto(); x.focus({preventScroll:true}); };
+const chiudi = (p,da) => { p.hidden = true; fermaSotto(); da.focus({preventScroll:true}); };
+$("info-open").addEventListener("click",()=>apri(info, $("info-x")));
+$("info-x").addEventListener("click",()=>chiudi(info, $("info-open")));
+$("pick-open").addEventListener("click",()=>apri(pick, $("pick-x")));
+$("pick-x").addEventListener("click",()=>chiudi(pick, $("pick-open")));
 addEventListener("keydown",e=>{
+  /* Barra spaziatrice o Invio su un bottone lo premono, come ovunque */
+  const bottone = (e.key===" " || e.key==="Enter") && e.target.closest && e.target.closest("button,a");
+  if (bottone) return;
   if (!sheet.hidden && (e.key==="Escape" || e.key.startsWith("Arrow") || e.key===" ")){ e.preventDefault(); closeSheet(); return; }
   const u = e.target.closest && e.target.closest("u[data-w]");
   if (u && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); explain(u); return; }
-  if (!pick.hidden){ if (e.key==="Escape"){ pick.hidden = true; $("pick-open").focus({preventScroll:true}); } return; }
-  if (!info.hidden){ if (e.key==="Escape"){ info.hidden = true; $("info-open").focus({preventScroll:true}); } return; }
+  if (!pick.hidden){ if (e.key==="Escape") chiudi(pick, $("pick-open")); return; }
+  if (!info.hidden){ if (e.key==="Escape") chiudi(info, $("info-open")); return; }
   if (e.key==="ArrowRight"||e.key===" ") { e.preventDefault(); go(cur+1); }
   if (e.key==="ArrowLeft") indietro();
+  if (e.key==="ArrowDown"||e.key==="ArrowUp") S[cur].scrollBy({top:e.key==="ArrowDown"?90:-90});
 });
 /* Un link con #2012 apre direttamente quell'anno */
 const daLink = +location.hash.slice(1);
