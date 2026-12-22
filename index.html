@@ -22,8 +22,9 @@ body{background:var(--out);font:500 17px/1.45 Archivo,system-ui,sans-serif;color
 .bars i b{display:block;height:100%;width:0;border-radius:2px;background:#111;transition:width .3s}
 .bars i.done b{width:100%}
 /* Le schermate non attive sono visibility:hidden, non solo trasparenti: così Tab e lettori di schermo non ci entrano */
-.slide{position:absolute;inset:0;padding:64px 28px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.slide{position:absolute;inset:0;padding:64px 28px 40px;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;gap:18px;overflow:hidden auto;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .35s,transform .35s,visibility 0s .35s}
 .slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.slide>*{flex-shrink:0}
 h1,h2{font-weight:900;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(40px,11vw,52px)}
 h2{font-size:clamp(28px,8vw,36px)}
@@ -43,10 +44,10 @@ p{max-width:34ch;text-wrap:pretty}
 .flow{display:grid;gap:10px;width:100%}
 .flow div{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;border-bottom:2px solid #1112;padding-bottom:8px}
 .flow b{font-size:28px;font-weight:900;white-space:nowrap}
-.k{justify-content:flex-start;overflow-y:auto;padding-top:56px}
+.k{justify-content:flex-start;padding-top:56px}
 .receipt{background:#fbfaf6;color:#222;font:400 14px/1.5 "Space Mono",monospace;padding:22px 18px 28px;position:relative;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
-.receipt .on-in{animation:print .5s both}
+.receipt.on-in{animation:print .6s both}
 .receipt h3{text-align:center;font-size:16px;font-weight:700}
 .receipt .c{text-align:center}
 /* Puntini tra nome e cifra disegnati come sfondo sull'ultima riga: i nomi lunghi vanno a capo invece di finire sotto la cifra */
@@ -102,8 +103,7 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .info a{color:#3048d6}
 .info .x{margin:0;flex:none;width:40px;min-height:40px;padding:0;border:0;border-radius:99px;background:#111;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
 /* Altri anni: schermate che scorrono, scelta dell'anno, grafico della tendenza */
-.sc{justify-content:flex-start;overflow-y:auto;padding-top:56px}
-.sc>*,.k>*{flex-shrink:0}
+.sc{justify-content:flex-start;padding-top:56px}
 .infl{background:#fff2;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
 .infl p{max-width:none;margin:0 0 6px}
 .infl .f{font:400 12.5px/1.5 "Space Mono",monospace;background:#0003;border-radius:8px;padding:7px 9px;margin:6px 0 0}
@@ -132,9 +132,11 @@ u[data-w]:focus-visible,a.link:focus-visible{outline:3px solid #fff;outline-offs
 .years button.off{background:transparent;border-style:dashed}
 .years button:focus-visible{outline:3px solid #4361ff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Schermi bassi (telefono girato, telefoni piccoli): la schermata scorre e il suggerimento va in fondo al testo */
+@media (max-height:600px){.slide{padding-top:44px;padding-bottom:28px}.hint{position:static}}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@media (prefers-reduced-motion:reduce){.slide,.slide.on,.waffle span,.bars b,.cmp div i b{transition:none}.receipt .on-in{animation:none}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on,.waffle span,.bars b,.cmp div i b{transition:none}.receipt.on-in{animation:none}}
 </style>
 </head>
 <body>
